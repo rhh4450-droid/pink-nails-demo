@@ -18,8 +18,8 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,600;1,800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="hand-bare.webp">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,600;1,800&family=Readex+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="hand-short.webp">
 <link rel="preload" as="image" href="hand-red.webp">
 <style>
 :root{--berry:#8e1550;--berry-d:#690e3b;--berry-l:#b8306f;--rose:#e9739f;--pink:#f7c6d4;--blush:#fdeef2;--bg:#fcf1f4;--gold:#cfa046;--gold-l:#f4d98f;--ink:#3a1a29;--muted:#87606f;--line:#f0d3dc;--card:#fff;--ok:#1f8a5b;--bad:#c8323c;--r:22px;--sh:0 10px 30px rgba(142,21,80,.12);--sh2:0 18px 44px rgba(142,21,80,.22);color-scheme:light}
@@ -131,7 +131,7 @@ button.card{width:100%;font:inherit;cursor:pointer}
 .svc .pr{margin-top:4px;font-size:19px;font-weight:800;color:var(--berry);direction:rtl}
 .svc .du{font-size:13px;color:var(--muted);font-weight:700}
 .svc .nt{margin:6px 0 0;font-size:13px;color:var(--muted);line-height:1.5}
-.svc.add .pr::before{content:"+"}
+
 .cash{display:flex;align-items:center;justify-content:center;gap:10px;margin:18px auto 0;max-width:560px;background:linear-gradient(90deg,#fff,#fdeef3);border:1px dashed #e8b4c6;border-radius:18px;padding:12px 16px;font-weight:800;color:var(--berry)}
 .cash svg{width:26px;height:26px;color:var(--gold)}
 .gal{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
@@ -181,9 +181,8 @@ footer a.faint{color:var(--muted);opacity:.65;font-size:13px}
 .mini-list li{display:flex;justify-content:space-between;gap:8px;border-bottom:1px dashed var(--line);padding:4px 0}
 .mini-list li b{color:var(--ink);font-weight:700}
 .eye-stage{border-radius:30px;overflow:hidden;box-shadow:var(--sh2);background:#f2d2c4}
-.lash{stroke-dasharray:1;stroke-dashoffset:0}
-.drawing .lash{stroke-dashoffset:1;animation:lashDraw .55s cubic-bezier(.3,.7,.3,1) forwards;animation-delay:calc(var(--d)*1ms)}
-@keyframes lashDraw{to{stroke-dashoffset:0}}
+.eye-stage image.ly{opacity:0;transition:opacity .35s ease}
+.eye-stage image.ly.on{opacity:1}
 .explain{margin:8px 0 0;background:var(--blush);border-radius:14px;padding:8px 12px;font-size:14px;color:var(--ink)}
 .sel{width:100%;border:1.5px solid var(--line);border-radius:14px;padding:10px 12px;background:#fff}
 /* الحجز */
@@ -307,7 +306,7 @@ input[type=time],input[type=date]{direction:ltr;text-align:right}
 @media print{body *{visibility:hidden}#printArea,#printArea *{visibility:visible}#printArea{position:fixed;inset:0;display:grid!important;place-items:center}#printArea img{width:105mm;height:148mm}}
 #printArea{display:none}
 html.lite .hand-stage{transform:none!important}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;animation-delay:0s!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}.hand-stage{transform:none!important}.drawing .lash{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;animation-delay:0s!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}.hand-stage{transform:none!important}}
 
 .top{padding-top:env(safe-area-inset-top)}
 /* ===== الطلب 19: الشاشات مثل التصميم ===== */
@@ -350,7 +349,7 @@ html.lite .hand-stage{transform:none!important}
 .stage-card{position:relative;z-index:2;background:#fff;border-radius:30px;padding:7px;box-shadow:var(--sh2)}
 .stage-card .hand-stage,.stage-card .eye-stage{border-radius:24px;box-shadow:none;transform:none!important}
 .stage-card .hand-stage svg{aspect-ratio:860/700}
-.eye-stage svg{width:100%;height:auto;aspect-ratio:840/600}
+.eye-stage svg{display:block;width:100%;height:auto;aspect-ratio:960/686}
 .photo{transition:opacity .75s ease}
 .photo.off{opacity:0}
 .notice{display:flex;gap:8px;align-items:center;margin:12px 0 0;background:linear-gradient(90deg,#fde3ee,#fff2f7);border:1px solid #f6c9d9;border-radius:16px;padding:9px 12px;font-size:14px;font-weight:700;color:var(--berry-d);text-align:start;line-height:1.5}
@@ -361,7 +360,7 @@ html.lite .hand-stage{transform:none!important}
 .shapes{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
 .shapes .opt{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;padding:8px 2px 6px;border-radius:14px;font-size:13px;line-height:1.2;box-shadow:0 3px 8px rgba(142,21,80,.06)}
 .shapes .opt svg{width:22px;height:36px;color:#eaa0b9}
-.shapes .ltype svg{width:36px;height:28px;color:#c9879c}
+.shapes .ltype .lt-ic{display:block;width:46px;height:46px;border-radius:12px;background:#fff;object-fit:contain;box-shadow:0 0 0 1px #f1dde4,0 2px 6px rgba(120,40,70,.08)}
 .shapes .opt[aria-pressed=true]{border:2px solid var(--berry);background:#fff;color:var(--berry);box-shadow:0 0 0 3px rgba(142,21,80,.1)}
 .seg{background:none;padding:0;gap:8px}
 .seg .opt{border:1.5px solid var(--line);background:#fff;border-radius:14px;padding:9px 4px;box-shadow:0 3px 8px rgba(142,21,80,.06)}
@@ -416,6 +415,235 @@ html.lite .hand-stage{transform:none!important}
 .sheet .svcpick{max-height:min(58vh,520px);overflow:auto;padding:2px}
 .sheet-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;font-weight:800;color:var(--berry)}
 @media(max-width:600px){.modal.sheet{place-items:end stretch;padding:0}.modal.sheet>div{width:100%;border-radius:26px 26px 0 0;padding-bottom:calc(18px + env(safe-area-inset-bottom))}}
+/* ===== الطلب 21: التصميم الجديد v2 ===== */
+:root{--fu:#e0307a;--fu-d:#b81a5c;--cream:#fff8f4;--cream2:#fbe7e6;--edge:rgba(214,166,88,.62);--edge2:#d9a64e;--pg1:#fde3ec;--pg2:#f6c2d2}
+body{font-family:"Readex Pro","IBM Plex Sans Arabic",Tahoma,sans-serif;font-weight:500;background:linear-gradient(180deg,var(--pg1) 0%,#fad3df 45%,var(--pg2) 100%) fixed}
+.tag b,.btn,.opt,.day,.time,.tab,.lbl,.h2{font-family:inherit}
+h2,h3,.lbl,.btn,.tab,.opt,.day,.time,b{font-weight:800}
+/* قاعدة الزر المنفوخ */
+.opt,.day,.time,.tab,.tile3d,.bottle,.dcard,.cards .card,.bar .kv,.panel,.mcard,.in,.cash,.pickc,.steps3 div,.gal figure,.undo{background:linear-gradient(180deg,#fffcfa 0%,var(--cream) 45%,var(--cream2) 100%);border:1px solid var(--edge);box-shadow:inset 0 1px 0 #fff,inset 0 -3px 7px rgba(200,95,130,.10),0 3px 0 rgba(222,170,186,.85),0 8px 16px rgba(142,21,80,.13)}
+.opt,.day,.time,.tab,.tile3d,.bottle,.dcard,.cards .card{position:relative;transition:transform .16s ease,box-shadow .16s ease,background .25s,border-color .25s;-webkit-tap-highlight-color:transparent}
+.opt:active,.day:active,.time:active,.tab:active,.tile3d:active,.bottle:active,.dcard:active,.cards .card:active{transform:translateY(3px);box-shadow:inset 0 1px 0 #fff,inset 0 2px 6px rgba(160,60,95,.14),0 0 0 rgba(0,0,0,0),0 3px 8px rgba(142,21,80,.12)}
+.tile3d,.bottle,.dcard,.cards .card,.opt{overflow:visible}
+.tile3d::before,.bottle::before,.dcard::before,.shapes .opt::before,.seg .opt::before,.day::before,.time::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.75) 48%,transparent 62%) no-repeat;background-size:250% 100%;background-position:130% 0;transition:background-position .7s ease}
+.tile3d:hover::before,.bottle:hover::before,.dcard:hover::before,.shapes .opt:hover::before,.seg .opt:hover::before,.day:hover::before,.time:hover::before,.tile3d:active::before,.bottle:active::before,.dcard:active::before,.opt:active::before,.day:active::before,.time:active::before{background-position:-40% 0}
+/* المختار: ملوّن + علامة صح وردية بالزاوية */
+.opt[aria-pressed=true]::after,.day[aria-pressed=true]::after,.time[aria-pressed=true]::after,.bottle[aria-pressed=true]::after,.dcard[aria-pressed=true]::after{content:"✓";position:absolute;top:-8px;inset-inline-start:-6px;z-index:3;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font:900 13px/1 "Readex Pro",sans-serif;color:#fff;background:radial-gradient(circle at 35% 30%,#ff8fbd,var(--fu) 55%,var(--fu-d));border:2px solid #fff;box-shadow:0 3px 7px rgba(142,21,80,.4);animation:tickIn .35s cubic-bezier(.3,1.6,.5,1)}
+@keyframes tickIn{from{transform:scale(0) rotate(-40deg)}}
+.shapes .opt[aria-pressed=true],.bottle[aria-pressed=true],.dcard[aria-pressed=true]{background:linear-gradient(180deg,#fffdf6,#fff3dc 60%,#fbe3c4);border:2px solid var(--edge2);color:var(--berry);box-shadow:inset 0 1px 0 #fff,0 0 0 3px rgba(233,185,85,.22),0 3px 0 #e2b866,0 10px 18px rgba(170,110,30,.22)}
+.seg .opt[aria-pressed=true],.day[aria-pressed=true],.time[aria-pressed=true],.tab[aria-selected=true]{background:linear-gradient(180deg,#f0559a 0%,var(--fu) 35%,var(--fu-d) 75%,#93124b 100%);color:#fff;border:1.5px solid #ecc16f;box-shadow:inset 0 2px 0 rgba(255,255,255,.4),inset 0 -3px 6px rgba(80,0,30,.25),0 3px 0 #7d0f40,0 10px 18px rgba(184,26,92,.35)}
+.day[aria-pressed=true] small,.time[aria-pressed=true] small{color:#ffe1ec}
+/* أزرار رئيسية */
+.btn{font-weight:800;border-radius:999px}
+.btn:active{transform:translateY(4px)}
+.btn-p{background:linear-gradient(180deg,#f0559a 0%,var(--fu) 30%,var(--fu-d) 70%,#8e1550 100%);border:1.5px solid #ecc16f;box-shadow:inset 0 2px 0 rgba(255,255,255,.38),inset 0 -4px 8px rgba(80,0,30,.28),0 5px 0 #6d0c3a,0 14px 24px rgba(142,21,80,.35)}
+.btn-p:active{box-shadow:inset 0 2px 0 rgba(255,255,255,.3),inset 0 3px 8px rgba(80,0,30,.35),0 1px 0 #6d0c3a,0 5px 10px rgba(142,21,80,.3)}
+.btn-p:hover{filter:brightness(1.05)}
+.btn .bi{width:32px;height:auto;flex:none;border-radius:9px;filter:drop-shadow(0 2px 3px rgba(60,0,25,.3))}
+.btn.wide .bi{width:38px}
+.btn.wide{min-height:62px;font-size:21px}
+/* الشريط العلوي للصفحات الداخلية */
+.band{padding:calc(12px + env(safe-area-inset-top)) 0 14px;margin-bottom:16px;border-radius:0 0 26px 26px;background:linear-gradient(180deg,#b8306f 0%,var(--berry) 55%,var(--berry-d) 100%);border-bottom:2px solid rgba(236,193,111,.75);box-shadow:0 8px 20px rgba(105,14,59,.28)}
+.band h2{font-size:25px;font-weight:800}
+.band p{font-size:14px}
+/* الرئيسية */
+.hero2{position:relative;z-index:2}
+.htext{position:relative;overflow:hidden;text-align:center;padding:calc(10px + env(safe-area-inset-top)) 16px 14px;background:radial-gradient(120% 120% at 50% 0%,#c23b7b 0%,var(--berry) 50%,var(--berry-d) 100%);border-bottom:2px solid rgba(236,193,111,.8);border-radius:0 0 28px 28px;box-shadow:0 10px 22px rgba(105,14,59,.3);color:#fff}
+.htext::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 12% 30%,rgba(255,226,160,.5) 0 1.4px,transparent 2.4px),radial-gradient(circle at 84% 24%,rgba(255,255,255,.55) 0 1.2px,transparent 2.2px),radial-gradient(circle at 62% 76%,rgba(255,226,160,.45) 0 1.3px,transparent 2.3px);background-size:90px 70px,120px 90px,140px 100px;animation:glint 5s linear infinite}
+.htext>*{position:relative}
+.hero2 .brand-wrap{padding:0}
+.hero2 .brand{filter:drop-shadow(0 3px 6px rgba(50,0,20,.4))}
+.who2{margin:0;font-size:21px;font-weight:800;line-height:1.35;text-shadow:0 2px 6px rgba(60,0,25,.3)}
+.loc{display:flex;align-items:center;justify-content:center;gap:5px;margin:2px 0 0;font-size:15px;font-weight:600;color:#ffe3b0}
+.loc svg{width:17px;height:17px}
+.hpic{position:relative;margin:12px 14px 0;border-radius:26px;overflow:hidden;border:2px solid rgba(236,193,111,.7);box-shadow:0 14px 30px rgba(105,14,59,.28);transform:translate3d(calc(var(--px,0)*6px),calc(var(--py,0)*6px),0);transition:transform .3s ease-out}
+.hpic img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
+.hpic::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.28) 48%,transparent 60%);background-size:260% 100%;animation:picShine 6s ease-in-out 1.5s infinite}
+@keyframes picShine{0%{background-position:140% 0}45%,100%{background-position:-60% 0}}
+@media(min-width:760px){.hpic{max-width:720px;margin:14px auto 0}}
+/* فلتر الرئيسية فوق الشاشة كلها */
+.hfx{display:none;position:fixed;inset:0;z-index:35;pointer-events:none;overflow:hidden}
+body.v-home .hfx{display:block}
+.hfx .sweep{position:absolute;inset:-20% auto -20% 0;width:38%;background:linear-gradient(100deg,transparent,rgba(255,240,246,.28),transparent);transform:translateX(-120vw) skewX(-12deg);animation:hfxSweep 9s ease-in-out 2s infinite}
+@keyframes hfxSweep{0%{transform:translateX(130vw) skewX(-12deg)}55%,100%{transform:translateX(-140vw) skewX(-12deg)}}
+.hfx .glow{position:absolute;width:70vmax;height:70vmax;border-radius:50%;background:radial-gradient(circle,rgba(255,120,175,.22),transparent 62%);mix-blend-mode:screen}
+.hfx .g1{top:-30vmax;left:-25vmax;animation:hfxG1 16s ease-in-out infinite alternate}
+.hfx .g2{bottom:-35vmax;right:-30vmax;animation:hfxG2 19s ease-in-out infinite alternate}
+@keyframes hfxG1{to{transform:translate(30vw,40vh)}}
+@keyframes hfxG2{to{transform:translate(-35vw,-30vh)}}
+.hfx::before,.hfx::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 8% 22%,#ffe39a 0 1.6px,transparent 2.6px),radial-gradient(circle at 72% 14%,#fff3c9 0 1.3px,transparent 2.3px),radial-gradient(circle at 38% 64%,#ffd877 0 1.5px,transparent 2.5px),radial-gradient(circle at 90% 78%,#fff0bd 0 1.2px,transparent 2.2px);background-size:180px 230px,240px 200px,210px 260px,260px 240px;opacity:0;animation:hfxSp 7s ease-in-out infinite}
+.hfx::after{background-position:60px 90px,30px 140px,100px 20px,80px 60px;animation-delay:3.5s}
+@keyframes hfxSp{0%{opacity:0;transform:translateY(12px)}35%{opacity:.85}70%{opacity:.5}100%{opacity:0;transform:translateY(-34px)}}
+/* الأزرار الثلاثة */
+.big3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0 4px}
+.tile3d{display:flex;flex-direction:column;align-items:center;gap:6px;padding:7px 7px 9px;border-radius:22px;text-decoration:none;color:var(--ink);border-width:1.5px}
+.tile3d .pic{display:block;width:100%;border-radius:16px;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(214,166,88,.3)}
+.tile3d img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover}
+.tile3d b{font-size:15px;line-height:1.25;text-align:center;color:#4a0f2a}
+@media(min-width:760px){.big3{max-width:720px;margin-inline:auto}.tile3d b{font-size:18px}}
+/* خدماتنا */
+.h2{color:var(--berry);font-size:24px}
+.h2::before,.h2::after{width:70px;height:2px;background:linear-gradient(90deg,transparent,var(--edge2) 60%,#f6dc93)}
+.tabs .tab{border-radius:999px;padding:8px 22px;color:var(--berry)}
+.cards{display:grid!important;grid-template-columns:repeat(4,1fr);gap:8px}
+@media(max-width:350px){.cards{grid-template-columns:repeat(3,1fr)}}
+.cards .card{flex:none;width:auto;padding:5px 5px 8px;border-radius:16px;animation:cardIn .5s cubic-bezier(.2,.8,.2,1) both}
+.cards .card::before{display:none}
+.cards .card:hover{transform:translateY(-3px)}
+.svc .sp{display:block;border-radius:12px;overflow:hidden;margin-bottom:5px;box-shadow:inset 0 0 0 1px rgba(214,166,88,.3)}
+.svc .sp img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover}
+.svc h3{font-size:13.5px;min-height:2.6em;line-height:1.3;color:#3a0f22}
+.svc .pr{font-size:13.5px;color:#3a0f22;white-space:nowrap}
+.cash{color:var(--berry);font-weight:800}
+.cash svg{color:var(--edge2)}
+/* من شغلي */
+.gal{gap:10px}
+.gal figure{aspect-ratio:auto;padding:6px;border-radius:20px;overflow:visible}
+.gal figure>*{width:auto;height:auto;transition:none}
+.gal figure:hover>*{transform:none}
+.gbtn{display:block;width:100%;border:0;padding:0;background:none;border-radius:15px;overflow:hidden}
+.gbtn img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.gbtn:hover img{transform:scale(1.06)}
+.gal figcaption{position:static;inset:auto;background:none;backdrop-filter:none;padding:6px 4px 2px;text-align:center;font-size:14.5px;font-weight:700;color:#3a0f22;line-height:1.35}
+.steps3 div{border-radius:18px}
+.steps3 b{background:linear-gradient(180deg,#f0559a,var(--fu-d));box-shadow:0 3px 0 #7d0f40}
+/* نافذة الخدمة */
+.xbtn{position:absolute;top:10px;inset-inline-end:10px;z-index:4;width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.6);background:rgba(58,10,32,.55);color:#fff;font-size:18px;display:grid;place-items:center;backdrop-filter:blur(6px)}
+.sinfo>div{position:relative;text-align:center;background:linear-gradient(180deg,#fffcfa,var(--cream2));border:1.5px solid var(--edge)}
+.sinfo #siImg{width:100%;max-width:340px;height:auto;aspect-ratio:1/1;object-fit:cover;margin:0 auto 10px;border-radius:20px;box-shadow:0 8px 18px rgba(142,21,80,.2)}
+.sinfo h3{font-size:22px}
+.si-kv{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}
+.si-kv span{background:#fff;border:1px solid var(--edge);border-radius:14px;padding:6px}
+.si-kv small{display:block;color:var(--muted);font-size:12.5px;font-weight:600}
+.si-kv b{color:var(--berry);font-size:17px}
+.si-note{color:var(--muted);font-size:14px;margin:4px 0 0}
+/* الصورة الكبيرة */
+.lbox{position:fixed;inset:0;z-index:85;display:grid;place-items:center;padding:20px;background:rgba(30,4,16,.84);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);animation:viewIn .3s}
+.lbox figure{margin:0;text-align:center;touch-action:pan-y}
+.lbox img{width:auto;max-width:min(350px,86vw);max-height:70vh;height:auto;border-radius:20px;border:2px solid rgba(236,193,111,.7);box-shadow:0 20px 50px rgba(0,0,0,.5);margin:0 auto}
+.lbox figcaption{color:#fff;font-size:17px;font-weight:700;margin-top:10px}
+.lbn{position:absolute;bottom:calc(18px + env(safe-area-inset-bottom));inset-inline:0;text-align:center;color:rgba(255,255,255,.75);font-size:14px;margin:0;direction:ltr}
+.lbox .xbtn{top:calc(14px + env(safe-area-inset-top));background:rgba(255,255,255,.16)}
+.lbarr{position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.14);color:#fff;font-size:30px;line-height:1;display:grid;place-items:center}
+.lbarr.nx{left:10px}.lbarr.pv{right:10px}
+html.noscroll,html.noscroll body{overflow:hidden}
+/* التنقل السفلي */
+.bnav{inset:auto 8px calc(8px + env(safe-area-inset-bottom)) 8px;padding:6px;border-radius:24px;border:1.5px solid rgba(236,193,111,.55);background:linear-gradient(180deg,rgba(184,48,111,.9),rgba(120,14,64,.94));backdrop-filter:blur(14px) saturate(1.3);-webkit-backdrop-filter:blur(14px) saturate(1.3);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 12px 28px rgba(90,8,46,.4)}
+.bnav a{position:relative;z-index:1;color:rgba(255,236,244,.85);font-size:12px;font-weight:700;padding:5px 0 4px;border-radius:18px;transition:color .3s}
+.bnav a svg{width:24px;height:24px}
+.bnav a[aria-current=page]{color:#fff}
+.bnav a[aria-current=page] svg{filter:drop-shadow(0 2px 4px rgba(80,0,30,.4));animation:bnBounce .6s cubic-bezier(.3,1.6,.5,1)}
+@keyframes bnBounce{0%{transform:translateY(0) scale(1)}35%{transform:translateY(-7px) scale(1.15)}70%{transform:translateY(1px) scale(.97)}100%{transform:none}}
+.bnav .ind{position:absolute;top:6px;bottom:6px;left:0;width:0;opacity:0;border-radius:18px;background:linear-gradient(180deg,#ff7ab3,var(--fu) 45%,var(--fu-d));border:1px solid rgba(255,214,150,.75);box-shadow:inset 0 2px 0 rgba(255,255,255,.45),0 4px 0 rgba(90,8,46,.6),0 0 18px rgba(255,110,170,.55);transition:transform .45s cubic-bezier(.3,1.3,.5,1),width .3s,opacity .3s;pointer-events:none}
+main{padding-bottom:108px}
+.toast{bottom:104px}
+.savebar{bottom:92px}
+/* التجربة */
+.panel{border-radius:24px}
+.lbl{color:#4a0f2a;font-size:17px}
+.stage-card{background:linear-gradient(180deg,#fffcfa,var(--cream2));border:1.5px solid var(--edge)}
+.shapes{gap:7px}
+.shapes .opt{padding:8px 2px 7px;border-radius:16px;font-size:13.5px}
+.shapes .opt svg{width:22px;height:40px}
+.seg .opt{border-radius:16px;padding:10px 4px;font-size:16px}
+.bottles{display:grid;grid-template-columns:repeat(8,1fr);gap:4px}
+.bottle{display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 1px 5px;border-radius:12px;font-size:10px;line-height:1.15;color:#3a0f22;font-weight:700}
+.bottle img{width:100%;max-width:44px;height:auto;aspect-ratio:1/1;object-fit:contain}
+.bottle span{min-height:2.3em;display:flex;align-items:center;text-align:center}
+.designs{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.dcard{display:flex;flex-direction:column;align-items:center;gap:3px;padding:4px 3px 6px;border-radius:14px;font-size:12px;line-height:1.2;color:#3a0f22;font-weight:700}
+.dcard img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;border-radius:10px}
+.tip{margin:8px 0 0;font-size:13px;color:var(--muted);text-align:center}
+@media(max-width:360px){.bottles{grid-template-columns:repeat(4,1fr)}.designs{grid-template-columns:repeat(3,1fr)}}
+.bar .kv{border-radius:18px;padding:10px 12px}
+.bar .kv svg{color:var(--edge2);width:30px;height:30px}
+.bar .kv b{color:#3a0f22;font-size:18px}
+.bar .btn{min-height:58px;font-size:19px}
+.undo{border-radius:999px}
+/* الحجز */
+.h3g{display:flex;align-items:center;justify-content:center;gap:10px;margin:16px 0 8px;font-size:19px;font-weight:800;color:#4a0f2a}
+.h3g::before,.h3g::after{content:"";width:56px;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,var(--edge2) 60%,#f6dc93)}
+.h3g::after{transform:scaleX(-1)}
+.sumcard .thumb{border:1.5px solid var(--edge);border-radius:18px}
+.sumcard .tot{color:#3a0f22}
+.days{padding:12px 4px 10px;gap:7px}
+.day{min-width:56px;padding:6px 6px 7px;border-radius:16px;line-height:1.25}
+.day small{font-size:12px;font-weight:700}
+.day b{font-size:18px}
+.day em{display:block;font-style:normal;font-size:11.5px;font-weight:800;color:#c0392b}
+.day.off{background:linear-gradient(180deg,#eee7e9,#ddd2d6);border-color:#d3c6cb;color:#7e6c73;box-shadow:0 2px 0 #c9bcc1}
+.day.off em{color:#c0392b}
+.times{gap:8px;padding-top:8px}
+.time{border-radius:14px;padding:10px 2px 8px;font-size:17px}
+.time:disabled{background:linear-gradient(180deg,#dcd3d6,#c9bfc3);color:#7d6c73;border-color:#c7bbc0;box-shadow:inset 0 2px 4px rgba(0,0,0,.08)}
+.in{border-radius:16px;font-weight:600}
+.in:focus{border-color:var(--fu);box-shadow:0 0 0 4px rgba(224,48,122,.15)}
+.fi svg{color:var(--berry);opacity:.9}
+.cash.strip{background:linear-gradient(180deg,#fffaf0,#fbe9cf);border:1.5px solid var(--edge2);font-size:18px;justify-content:center}
+.cash.strip svg{color:#3c8b3f;width:30px;height:30px}
+.cash.strip b{color:var(--berry)}
+/* بعد الحجز */
+.done{text-align:center}
+.celebrate{display:grid;grid-template-columns:1.25fr 1fr;gap:10px;align-items:center;text-align:start;padding:14px;border-radius:24px;color:#fff;background:radial-gradient(130% 120% at 20% 0%,#c23b7b,var(--berry) 55%,var(--berry-d));border:2px solid #e8bd68;box-shadow:inset 0 0 0 1px rgba(255,255,255,.18),0 14px 30px rgba(105,14,59,.35);position:relative;overflow:hidden;animation:okIn .5s cubic-bezier(.3,1.4,.5,1)}
+.celebrate::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 15% 20%,#ffe39a 0 1.6px,transparent 2.6px),radial-gradient(circle at 60% 80%,#fff3c9 0 1.3px,transparent 2.3px);background-size:70px 60px,90px 80px;animation:glint 3s linear infinite}
+.cel-txt{position:relative}
+.okg{display:grid;place-items:center;width:50px;height:50px;border-radius:50%;margin-bottom:4px;font:900 28px/1 "Readex Pro",sans-serif;color:#fff;background:radial-gradient(circle at 35% 28%,#a8f0a8,#3fbf5c 45%,#1d8a3a);border:2px solid #fff;box-shadow:0 6px 14px rgba(20,90,40,.45),inset 0 -3px 6px rgba(0,60,20,.3);animation:okIn .5s .15s cubic-bezier(.3,1.6,.5,1) both}
+.celebrate h3{margin:0;font-size:26px;color:#fff;line-height:1.2}
+.cel-svc{margin:4px 0;font-size:16.5px;font-weight:700}
+.cel-row{display:flex;align-items:center;gap:6px;margin:3px 0;font-size:15px;font-weight:700}
+.cel-row img{width:22px;height:22px;border-radius:5px}
+.cel-row svg{width:20px;height:20px;color:#ffe3b0}
+.cel-wait{display:inline-block;margin-top:8px;padding:5px 14px;border-radius:999px;font-size:14px;font-weight:800;color:#4a2a07;background:linear-gradient(180deg,#fff0c2,#e9b955);box-shadow:inset 0 1px 0 #fff,0 3px 0 #b98a2e}
+.cel-pic{position:relative;border-radius:18px;overflow:hidden;border:1.5px solid rgba(236,193,111,.7);aspect-ratio:1/1;background:#f9c6d0}
+.cel-pic img,.cel-pic svg{width:100%;height:100%;object-fit:cover}
+#doneTxt{margin:12px 0 0;font-weight:700}
+/* مواعيدي */
+.mh{margin-top:0}
+.mcard{display:flex;align-items:stretch;gap:10px;padding:10px;border-radius:20px}
+.mcard.hl{border:2px solid var(--edge2);box-shadow:0 0 0 3px rgba(233,185,85,.3),0 10px 20px rgba(142,21,80,.18)}
+.mcard.past{opacity:.92}
+.mtxt{flex:1;display:flex;flex-direction:column;align-items:flex-start;gap:2px}
+.mtxt h3{margin:0 0 2px;font-size:17px;color:#3a0f22;line-height:1.3}
+.mrow{display:flex;align-items:center;gap:6px;margin:0;font-size:14.5px;font-weight:600;color:#3a0f22}
+.mrow img{width:20px;height:20px;border-radius:5px}
+.mrow svg{width:19px;height:19px;color:var(--berry)}
+.mmon{margin:2px 0 0;font-weight:800;color:var(--berry)}
+.mpic{flex:none;width:118px;border-radius:16px;overflow:hidden;border:1px solid var(--edge);align-self:center;aspect-ratio:1/1;background:#f9c6d0}
+.mpic img,.mpic svg,.mpic .thumb{width:100%;height:100%;object-fit:cover}
+.st2{display:inline-flex;align-items:center;gap:5px;margin-top:6px;padding:3px 14px;border-radius:999px;font-size:13.5px;font-weight:800;color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 3px 0 rgba(0,0,0,.18)}
+.st2.ok{background:linear-gradient(180deg,#5fcf6f,#2e9a45 60%,#1f7f37)}
+.st2.ok::before{content:"✓"}
+.st2.wait{background:linear-gradient(180deg,#f2c766,#d99a2b 60%,#b87a12)}
+.st2.wait::before{content:"⏳";font-size:12px}
+.st2.bad{background:#fde0e2;color:#b3261e;box-shadow:0 2px 0 #f0b9bd}
+.st2.old{background:linear-gradient(180deg,#a7a2a4,#7d7679)}
+.st2.old::before{content:"✓"}
+.empty3d{text-align:center;padding:22px 16px}
+.empty3d p{font-weight:700;margin:0 0 12px}
+@media (prefers-reduced-motion:reduce){.hfx{display:none!important}}
+html.lite .hfx .glow{display:none}
+/* الطلب 21: ماكو أيقونة مرسومة مكان صورة بالنموذج، لحد ما توصل ملفاتها */
+.bnav a svg,.fi svg,.bar .kv svg,.cash svg,.loc svg,.mrow svg,.cel-row svg,.place svg,.pickc svg,.shapes .opt svg{display:none}
+.fi .in{padding-inline-start:14px}
+.bnav a{padding:11px 0 10px;font-size:13px}
+.shapes .opt{min-height:52px;justify-content:center}
+.bar .kv{justify-content:center;text-align:center}
+/* ===== الطلب 22: صور حقيقية بدل الكتابة ===== */
+.bnav a{padding:5px 0 4px;font-size:12px;gap:1px}
+.bnav a .ni{width:28px;height:28px;object-fit:contain;opacity:.7;filter:saturate(.75);transition:opacity .3s,filter .3s,transform .3s}
+.bnav a[aria-current=page] .ni{opacity:1;filter:saturate(1.1) drop-shadow(0 0 6px rgba(255,220,150,.85)) drop-shadow(0 2px 3px rgba(80,0,30,.45));animation:bnBounce .6s cubic-bezier(.3,1.6,.5,1)}
+.shapes .opt{min-height:0;justify-content:flex-end}
+.shapes .opt .sh-ic{width:100%;max-width:46px;height:auto;aspect-ratio:1/1;object-fit:contain}
+.fi .fic{position:absolute;inset-inline-start:10px;top:50%;transform:translateY(-50%);width:30px;height:30px;object-fit:contain;pointer-events:none}
+.fi:has(textarea) .fic{top:25px}
+.fi .in{padding-inline-start:48px}
+.bar .kv{justify-content:flex-start;text-align:start}
+.bar .kv .kic{width:34px;height:34px;object-fit:contain;flex:none}
+.cash .cic{width:40px;height:40px;object-fit:contain;flex:none}
+.cash.strip .cic{width:46px;height:46px}
+.loc .pic2{width:20px;height:20px;object-fit:contain}
+.place .pic2{width:28px;height:28px;object-fit:contain;flex:none}
+.mrow img[src="ico-clock.webp"],.cel-row img[src="ico-clock.webp"]{width:20px;height:20px;border-radius:0;object-fit:contain}
 </style>
 </head>
 <body>
@@ -465,22 +693,19 @@ html.lite .hand-stage{transform:none!important}
 <main id="main">
 <!-- الرئيسية -->
 <section class="view" data-view="home" aria-label="الرئيسية">
- <div class="hhead">
-  <div class="wrap">
-   <div class="brand-wrap" id="brandWrap">
-    <h2 class="brand" id="brand" aria-label="Pink Nails" tabindex="0"></h2>
-    <svg class="bico" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="bgold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3cf"/><stop offset=".45" stop-color="#f1cf7a"/><stop offset="1" stop-color="#b98a33"/></linearGradient><linearGradient id="bnail" x1="0" y1="1" x2=".6" y2="0"><stop offset="0" stop-color="#a3195b"/><stop offset=".55" stop-color="#e9739f"/><stop offset="1" stop-color="#ffd0e1"/></linearGradient></defs><g transform="rotate(-18 32 34)"><path d="M18 60V30c0-9 6-16 14-16s14 7 14 16v30z" fill="url(#bgold)"/><path d="M21.5 40V27c0-8 4.6-17 10.5-21 5.9 4 10.5 13 10.5 21v13c-3 2.2-6.6 3.2-10.5 3.2S24.5 42.2 21.5 40z" fill="url(#bnail)"/><path d="M27 34c0-8 1.6-15 4.4-21" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" opacity=".85"/></g><path class="tw" d="M54 6l1.6 5 5 1.6-5 1.6L54 19l-1.6-4.8-5-1.6 5-1.6z" fill="#fff4d0"/></svg>
-   </div>
-   <p class="tag"><b>أظافر وردية</b></p>
-   <p class="who">فنّانة أظافر ورموش، <span data-area>بغداد الزعفرانية</span></p>
+ <div class="hero2">
+  <div class="htext">
+   <div class="brand-wrap" id="brandWrap"><h2 class="brand" id="brand" aria-label="Pink Nails" tabindex="0"></h2></div>
+   <p class="who2">فنّانة أظافر ورموش</p>
+   <p class="loc"><img class="pic2" src="ico-pin.webp" alt="" width="96" height="96" decoding="async"><span data-area>بغداد الزعفرانية</span></p>
   </div>
+  <div class="hpic" id="heroPic"><img src="hand-red.webp" alt="إيد بأظافر حمر طويلة ونقشة وردة" width="1200" height="800" fetchpriority="high" decoding="async"></div>
  </div>
- <div class="hhand"><div class="hand-stage hero-stage" id="heroHand" aria-hidden="true"></div></div>
- <div class="wrap hero">
-  <div class="ctas">
-   <a class="btn btn-p shiny" href="#book" data-go="book"><svg><use href="#i-cal"/></svg>احجزي موعدج</a>
-   <a class="btn btn-o" href="#try"><svg><use href="#i-nail"/></svg>جرّبي التصميم على إيدج</a>
-   <a class="btn btn-o" href="#lashes"><svg><use href="#i-eye"/></svg>جرّبي الرموش</a>
+ <div class="wrap">
+  <div class="big3">
+   <a class="tile3d" href="#book" data-go="book"><span class="pic"><img src="btn-book.webp" alt="" width="240" height="240" decoding="async"></span><b>احجزي موعد</b></a>
+   <a class="tile3d" href="#try"><span class="pic"><img src="btn-hand.webp" alt="" width="240" height="240" decoding="async"></span><b>جرّبي على إيدج</b></a>
+   <a class="tile3d" href="#lashes"><span class="pic"><img src="btn-eye.webp" alt="" width="240" height="240" decoding="async"></span><b>جرّبي الرموش</b></a>
   </div>
  </div>
  <div class="wrap sec reveal" id="services">
@@ -490,12 +715,12 @@ html.lite .hand-stage{transform:none!important}
    <button class="tab" role="tab" id="tabLashes" aria-selected="false" type="button">رموش</button>
   </div>
   <div id="svcList"></div>
-  <p class="cash"><svg><use href="#i-cash"/></svg>الدفع كاش عند الموعد</p>
+  <p class="cash"><img class="cic" src="ico-cash.webp" alt="" width="96" height="96" decoding="async">الدفع كاش عند الموعد</p>
  </div>
  <div class="wrap sec reveal">
   <h2 class="h2">من شغلي</h2>
   <div class="gal" id="gallery"></div>
-  <p class="note" id="galNote">صور توضيحية مرسومة بالتطبيق، والفنّانة تبدلها بصور شغلها.</p>
+  <p class="note" id="galNote">صور توضيحية، والفنّانة تبدلها بصور شغلها.</p>
  </div>
  <div class="wrap sec reveal">
   <h2 class="h2">شلون تحجزين؟</h2>
@@ -513,29 +738,27 @@ html.lite .hand-stage{transform:none!important}
  <div class="wrap try">
   <div class="stage-col">
    <div class="stage-card"><div class="hand-stage" id="tryHand"></div></div>
-   <p class="notice"><svg><use href="#i-spark"/></svg><span>غيّري الشكل والطول واللون والنقشة والإضافات، وشوفيها على الإيد بنفس اللحظة ✨</span></p>
    <button class="undo" type="button" id="tryReset" hidden><svg><use href="#i-undo"/></svg>رجّعي التصميم الأصلي</button>
   </div>
   <div class="panel" id="tryPanel">
-   <p class="lbl">اختاري شكل الظفر</p>
+   <p class="lbl">الشكل</p>
    <div class="shapes" id="optShape"></div>
-   <p class="lbl">اختاري الطول</p>
+   <p class="lbl">الطول</p>
    <div class="seg" id="optLen"></div>
-   <p class="lbl">اختاري اللون</p>
-   <div class="dots" id="optColor"></div>
-   <p class="lbl">اختاري التصميم</p>
-   <div class="opts pills" id="optDesign"></div>
-   <p class="lbl">الإضافات</p>
-   <div class="opts pills"><button type="button" class="opt" id="optStones" aria-pressed="false"><span>أحجار</span></button></div>
+   <p class="lbl">اللون</p>
+   <div class="bottles" id="optColor"></div>
+   <p class="lbl">التصاميم</p>
+   <div class="designs" id="optDesign"></div>
+   <p class="tip">اضغطي على اللون أو التصميم المختار مرة ثانية حتى تشيلينه.</p>
    <div id="extWrap" hidden>
     <p class="lbl">نوع التركيب</p>
     <select class="sel" id="optExt" aria-label="نوع التركيب"></select>
     <p class="explain">الطول الطويل وشكل التابوت يحتاجن تركيب.</p>
    </div>
    <div class="bar">
-    <div class="kv"><svg><use href="#i-clock"/></svg><div><small>المدة</small><b id="tryDur">—</b></div></div>
-    <div class="kv"><svg><use href="#i-cash"/></svg><div><small>المجموع</small><b id="tryTot">—</b></div></div>
-    <button class="btn btn-p shiny" type="button" id="tryBook"><svg><use href="#i-cal"/></svg>احجزي هذا التصميم</button>
+    <div class="kv"><img class="kic" src="ico-clock.webp" alt="" width="96" height="96" decoding="async"><div><small>المدة</small><b id="tryDur">—</b></div></div>
+    <div class="kv"><img class="kic" src="ico-cash.webp" alt="" width="96" height="96" decoding="async"><div><small>المجموع</small><b id="tryTot">—</b></div></div>
+    <button class="btn btn-p shiny" type="button" id="tryBook"><img class="bi" src="btn-book.webp" alt="" width="34" height="34">احجزي هذا التصميم</button>
    </div>
   </div>
  </div>
@@ -549,15 +772,15 @@ html.lite .hand-stage{transform:none!important}
    <div class="stage-card"><div class="eye-stage" id="eyeStage"></div></div>
   </div>
   <div class="panel">
-   <p class="lbl">اختاري النوع</p>
+   <p class="lbl">النوع</p>
    <div class="shapes" id="optLType"></div>
    <p class="explain" id="lashExplain"></p>
-   <p class="lbl">اختاري الطول</p>
+   <p class="lbl">الطول</p>
    <div class="seg" id="optLLen"></div>
    <div class="bar">
-    <div class="kv"><svg><use href="#i-clock"/></svg><div><small>المدة</small><b id="lashDur">—</b></div></div>
-    <div class="kv"><svg><use href="#i-cash"/></svg><div><small>المجموع</small><b id="lashTot">—</b></div></div>
-    <button class="btn btn-p shiny" type="button" id="lashBook"><svg><use href="#i-cal"/></svg>احجزي هذا الشكل</button>
+    <div class="kv"><img class="kic" src="ico-clock.webp" alt="" width="96" height="96" decoding="async"><div><small>المدة</small><b id="lashDur">—</b></div></div>
+    <div class="kv"><img class="kic" src="ico-cash.webp" alt="" width="96" height="96" decoding="async"><div><small>المجموع</small><b id="lashTot">—</b></div></div>
+    <button class="btn btn-p shiny" type="button" id="lashBook"><img class="bi" src="btn-book.webp" alt="" width="34" height="34">احجزي هذا الشكل</button>
    </div>
   </div>
  </div>
@@ -584,30 +807,39 @@ html.lite .hand-stage{transform:none!important}
   </div>
   <form class="panel" id="bookForm" novalidate>
    <div id="bookFields">
-    <p class="place"><svg><use href="#i-home"/></svg><span>الموعد ببيت الفنّانة، <span data-area>بغداد الزعفرانية</span>. العنوان يوصلج بالواتساب بعد التأكيد</span></p>
-    <p class="lbl" style="margin-top:14px">اختاري اليوم</p>
+    <p class="place"><img class="pic2" src="ico-pin.webp" alt="" width="96" height="96" decoding="async"><span>الموعد ببيت الفنّانة، <span data-area>بغداد الزعفرانية</span>. العنوان يوصلج بالواتساب بعد التأكيد</span></p>
+    <p class="h3g">اختاري اليوم</p>
     <div class="days" id="days" role="group" aria-label="الأيام"></div>
-    <p class="lbl">اختاري الوقت</p>
+    <p class="h3g">اختاري الوقت</p>
     <div class="times" id="times" role="group" aria-label="الأوقات"></div>
     <p class="hint" id="timesHint"></p>
     <div class="err" id="eSlot"></div>
-    <div class="f"><label class="sr" for="fName">الاسم</label><div class="fi"><svg><use href="#i-user"/></svg><input class="in" id="fName" autocomplete="name" maxlength="60" placeholder="الاسم"></div><div class="err" id="eName"></div></div>
-    <div class="f"><label class="sr" for="fPhone">رقم الموبايل</label><div class="fi"><svg><use href="#i-phone"/></svg><input class="in" id="fPhone" inputmode="tel" autocomplete="tel" maxlength="16" placeholder="رقم الموبايل"></div><div class="err" id="ePhone"></div></div>
-    <div class="f"><label class="sr" for="fNote">ملاحظة (اختياري)</label><div class="fi"><svg><use href="#i-note"/></svg><textarea class="in" id="fNote" rows="1" maxlength="300" placeholder="ملاحظة (اختياري)"></textarea></div></div>
+    <div class="f"><label class="sr" for="fName">الاسم</label><div class="fi"><img class="fic" src="ico-name.webp" alt="" width="96" height="96" decoding="async"><input class="in" id="fName" autocomplete="name" maxlength="60" placeholder="الاسم"></div><div class="err" id="eName"></div></div>
+    <div class="f"><label class="sr" for="fPhone">رقم الموبايل</label><div class="fi"><img class="fic" src="ico-phone.webp" alt="" width="96" height="96" decoding="async"><input class="in" id="fPhone" inputmode="tel" autocomplete="tel" maxlength="16" placeholder="رقم الموبايل"></div><div class="err" id="ePhone"></div></div>
+    <div class="f"><label class="sr" for="fNote">ملاحظة (اختياري)</label><div class="fi"><img class="fic" src="ico-note.webp" alt="" width="96" height="96" decoding="async"><textarea class="in" id="fNote" rows="1" maxlength="300" placeholder="ملاحظة (اختياري)"></textarea></div></div>
     <div class="err" id="eSvc"></div>
     <div class="ask" id="askNotify" hidden><span style="display:flex;gap:8px;align-items:center"><svg><use href="#i-bell"/></svg><span id="askNotifyT">تسمحين بالإشعارات؟ حتى يوصلج تأكيد الموعد</span></span><button class="btn btn-g btn-x" type="button" id="askNotifyB">اسمحي</button></div>
-    <p class="cash strip"><svg><use href="#i-cash"/></svg>الدفع كاش عند الموعد</p>
-    <button class="btn btn-p shiny wide" type="submit" id="bookBtn"><svg><use href="#i-cal"/></svg>ثبّتي الحجز</button>
+    <p class="cash strip"><img class="cic" src="ico-cash.webp" alt="" width="96" height="96" decoding="async"><span><b>الدفع:</b> كاش عند الموعد</span></p>
+    <button class="btn btn-p shiny wide" type="submit" id="bookBtn"><img class="bi" src="btn-book.webp" alt="" width="40" height="40">ثبّتي الحجز</button>
     <p class="privacy">اسمج ورقمج يوصلن للفنّانة بس، حتى تأكد موعدج.</p>
    </div>
    <div class="done" id="bookDone" hidden>
-    <div class="okc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5" pathLength="30"/></svg></div>
-    <h3>وصل طلبج، تنتظرين تأكيد الفنّانة</h3>
+    <div class="celebrate">
+     <div class="cel-txt">
+      <span class="okg" aria-hidden="true">✓</span>
+      <h3>وصل حجزج!</h3>
+      <p class="cel-svc" id="doneSvc"></p>
+      <p class="cel-row"><img src="btn-book.webp" alt="" width="22" height="22"><span id="doneDay"></span></p>
+      <p class="cel-row"><img src="ico-clock.webp" alt="" width="96" height="96" decoding="async"><span id="doneTime"></span></p>
+      <span class="cel-wait">بانتظار تأكيد الفنّانة</span>
+     </div>
+     <div class="cel-pic" id="donePic"></div>
+    </div>
     <p id="doneTxt"></p>
     <p class="hint" id="doneWaHint"></p>
     <div class="btns">
      <a class="btn btn-wa" id="doneWa" href="#" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>دزّي الطلب بالواتساب</a>
-     <a class="btn btn-o" href="#mine"><svg><use href="#i-cal"/></svg>مواعيدي</a>
+     <a class="btn btn-o" href="#mine">مواعيدي</a>
      <button class="btn btn-q" type="button" id="bookAgain">حجز ثاني</button>
     </div>
    </div>
@@ -617,8 +849,8 @@ html.lite .hand-stage{transform:none!important}
 
 <!-- مواعيدي -->
 <section class="view" data-view="mine" aria-label="مواعيدي">
- <div class="band"><div class="wrap"><h2>مواعيدي</h2><p>حالة حجوزاتج من هذا الموبايل</p></div></div>
- <div class="wrap"><div class="mine" id="mineList"></div></div>
+ <div class="band"><div class="wrap"><h2>مواعيدي</h2></div></div>
+ <div class="wrap"><p class="sub mh">حالة حجوزاتج من هذا الموبايل</p><div class="mine" id="mineList"></div></div>
 </section>
 
 <!-- لوحة الفنّانة -->
@@ -656,12 +888,12 @@ html.lite .hand-stage{transform:none!important}
   <p style="margin:0;display:flex;gap:14px;justify-content:center;flex-wrap:wrap"><button class="btn btn-q btn-x" type="button" id="installFoot" hidden><svg><use href="#i-app"/></svg>ثبّتي التطبيق</button><a class="faint" href="#admin">دخول الفنّانة</a></p>
  </div>
 </footer>
-<nav class="bnav" aria-label="التنقل">
- <a href="#home" data-nav="home"><svg><use href="#i-home"/></svg>الرئيسية</a>
- <a href="#try" data-nav="try"><svg><use href="#i-nail"/></svg>الأظافر</a>
- <a href="#lashes" data-nav="lashes"><svg><use href="#i-eye"/></svg>الرموش</a>
- <a href="#book" data-nav="book"><svg><use href="#i-cal"/></svg>احجزي</a>
- <a href="#mine" data-nav="mine"><svg><use href="#i-user"/></svg>مواعيدي</a>
+<nav class="bnav" aria-label="التنقل"><span class="ind" aria-hidden="true"></span>
+ <a href="#home" data-nav="home"><img class="ni" src="nav-home.webp" alt="" width="96" height="96" decoding="async">الرئيسية</a>
+ <a href="#try" data-nav="try"><img class="ni" src="nav-nails.webp" alt="" width="96" height="96" decoding="async">الأظافر</a>
+ <a href="#lashes" data-nav="lashes"><img class="ni" src="nav-lashes.webp" alt="" width="96" height="96" decoding="async">الرموش</a>
+ <a href="#book" data-nav="book"><img class="ni" src="nav-book.webp" alt="" width="96" height="96" decoding="async">احجزي</a>
+ <a href="#mine" data-nav="mine"><img class="ni" src="nav-mine.webp" alt="" width="96" height="96" decoding="async">مواعيدي</a>
 </nav>
 <div class="modal" id="installModal" hidden role="dialog" aria-modal="true" aria-labelledby="imT"><div>
  <h3 id="imT">ثبّتي تطبيق Pink Nails</h3>
@@ -675,6 +907,22 @@ html.lite .hand-stage{transform:none!important}
  <div class="svcpick" id="svcPick"></div>
  <div class="sheet-bar"><span id="svcSum"></span><button class="btn btn-p btn-s" type="button" id="svcDone">تم</button></div>
 </div></div>
+<div class="modal sinfo" id="svcInfo" hidden role="dialog" aria-modal="true" aria-labelledby="siT"><div>
+ <button class="xbtn" type="button" id="siClose" aria-label="سد">✕</button>
+ <img id="siImg" src="" alt="" width="340" height="340">
+ <h3 id="siT"></h3>
+ <div class="si-kv"><span><small>السعر</small><b id="siPrice"></b></span><span><small>المدة</small><b id="siDur"></b></span></div>
+ <p class="si-note" id="siNote"></p>
+ <button class="btn btn-p shiny wide" type="button" id="siBook"><img class="bi" src="btn-book.webp" alt="" width="34" height="34">احجزي هالخدمة</button>
+</div></div>
+<div class="lbox" id="lbox" hidden role="dialog" aria-modal="true" aria-label="الصورة كبيرة">
+ <button class="xbtn" type="button" id="lbClose" aria-label="سد">✕</button>
+ <button class="lbarr nx" type="button" id="lbNext" aria-label="الصورة الجاية">‹</button>
+ <button class="lbarr pv" type="button" id="lbPrev" aria-label="الصورة اللي قبلها">›</button>
+ <figure id="lbFig"><img id="lbImg" src="" alt=""><figcaption id="lbCap"></figcaption></figure>
+ <p class="lbn" id="lbN"></p>
+</div>
+<div class="hfx" aria-hidden="true"><i class="sweep"></i><i class="glow g1"></i><i class="glow g2"></i></div>
 <div id="printArea"></div>
 
 <script>
@@ -716,13 +964,13 @@ html.lite .hand-stage{transform:none!important}
 */
 'use strict';
 const CLINIC_BACKEND = { url: 'https://exblohzonglivoacxxum.supabase.co', anonKey: 'sb_publishable_4S-1-gb6Ys_HlZSuJZ7iaA_fAId49Py', vapidPublic: 'BJQSaftOX02C27ElPwIzyCKQ2SlnQjrK1MARc0i-4eCmUBU5tkKmfhZtzzM3thg4ZMC5x_jbGPzD222OqcsFYNY' };
-// GEO-START: هندسة الأظافر فوق hand-try / hand-bare (إحداثيات الصورة 1200×800)
+// GEO-START: هندسة الأظافر فوق hand-short (أظافر قصيرة طبيعية). T = وين يوصل الطويل (إحداثيات الصورة 1200×800)
 const NAILS = [
- {id: 'pinky', B: [774, 478], T: [680, 648], W: 72, bed: 118},
- {id: 'ring', B: [668, 433.5], T: [581, 649.5], W: 90, bed: 145},
- {id: 'middle', B: [557, 364], T: [475, 606], W: 102, bed: 152},
- {id: 'index', B: [451, 251.5], T: [399, 471.5], W: 101, bed: 140},
- {id: 'thumb', B: [288.5, 191.6], T: [435.5, 35.6], W: 58, bed: 122}
+ {id: 'pinky', B: [775, 551], T: [724.5, 754.8], W: 92, bed: 110},
+ {id: 'ring', B: [657, 481], T: [602.3, 739.3], W: 118, bed: 136},
+ {id: 'middle', B: [528, 400], T: [490, 689.5], W: 125, bed: 152},
+ {id: 'index', B: [406, 276], T: [375, 532.1], W: 109, bed: 138},
+ {id: 'thumb', B: [262, 163], T: [397.2, -2.9], W: 54, bed: 130}
 ];
 NAILS.forEach(n => {
  const dx = n.T[0] - n.B[0], dy = n.T[1] - n.B[1];
@@ -789,6 +1037,7 @@ const fmtTimeLong = t => { const m = toMin(t); if (isNaN(m)) return ''; const h 
 const fmtDay = k => { const d = parseKey(k); return DAYS[d.getDay()] + ' ' + d.getDate() + ' ' + MONTHS[d.getMonth()]; };
 const fmtN = n => Math.round(Number(n) || 0).toLocaleString('en-US');
 const money = n => fmtN(n) + ' د.ع';
+const moneyAdd = n => '\u2066+' + fmtN(n) + '\u2069 د.ع';
 // 3 لـ 10 نكول «دقايق»، والباقي «دقيقة»
 const minW = n => n >= 3 && n <= 10 ? n + ' دقايق' : n + ' دقيقة';
 const fmtDur = m => {
@@ -972,7 +1221,9 @@ const EXT_IDS = ['n_acrylic', 'n_builder', 'n_polygel', 'n_tips'];
 const DESIGN_ADDON = {french: 'a_french', ombre: 'a_ombre', chrome: 'a_chrome', cateye: 'a_cateye', flower: 'a_flower'};
 const needsExt = d => d.len === 'long' || d.shape === 'coffin';
 const nm = (list, id) => (list.find(x => x[0] === id) || list[0])[1];
-const colorOf = id => COLORS.find(c => c.id === id) || COLORS[0];
+// بدون لون (الزبونة شالت اللون): ظفر طبيعي شفاف
+const NATURAL = {id: 'natural', name: 'بدون لون', c: '#efc6ba'};
+const colorOf = id => id === '' || id === 'natural' ? NATURAL : COLORS.find(c => c.id === id) || COLORS[0];
 const hx = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
 const mix = (a, b, k) => { const x = hx(a), y = hx(b); return '#' + x.map((v, i) => Math.round(v + (y[i] - v) * k).toString(16).padStart(2, '0')).join(''); };
 const lt = (h, k) => mix(h, '#ffffff', k), dk = (h, k) => mix(h, '#000000', k);
@@ -983,7 +1234,7 @@ const cleanDesign = d => {
  if (!d || typeof d !== 'object') return null;
  const pick = (list, v, def) => list.some(x => x[0] === v) ? v : def;
  if (d.k === 'lashes') return {k: 'lashes', type: pick(LTYPES, d.type, 'classic'), len: pick(LENS, d.len, 'medium')};
- return {k: 'nails', shape: pick(SHAPES, d.shape, 'almond'), len: pick(LENS, d.len, 'medium'), color: COLORS.some(c => c.id === d.color) ? d.color : 'cherry', design: pick(DESIGNS, d.design, 'solid'), stones: !!d.stones};
+ return {k: 'nails', shape: pick(SHAPES, d.shape, 'almond'), len: pick(LENS, d.len, 'medium'), color: COLORS.some(c => c.id === d.color) ? d.color : d.color === '' ? '' : 'cherry', design: pick(DESIGNS, d.design, 'solid'), stones: !!d.stones};
 };
 
 // طبقة الصبغ لكل الأظافر. p = بادئة فريدة للمعرّفات، opt.reveal = الصبغ ينصب ظفر ورا ظفر، opt.anim = حركة الكروم وعين القطة
@@ -1027,62 +1278,22 @@ const nailLayer = (d, p, opt = {}) => {
    [[-.2, .065], [0, .085], [.2, .065]].forEach(([x, rr]) => { inner += `<circle cx="${r1(x * W)}" cy="${r1(y + Math.abs(x) * 6)}" r="${r1(rr * W)}" fill="url(#${p}st)" stroke="#fff" stroke-width=".6"/>`; });
    inner += `<path d="M0 ${r1(y - 7)}l1.2 5.5 5.5 1.5-5.5 1.5L0 ${r1(y + 6)}l-1.2-5.5-5.5-1.5 5.5-1.5z" fill="#fff" opacity=".95" transform="translate(${r1(W * .1)} 0) scale(1.05)"/>`;
   }
-  body += `<g transform="translate(${n.B[0]} ${n.B[1]}) rotate(${r1(n.ang)})"><path d="${path}" fill="#5a1430" opacity=".26" filter="url(#${p}sh)" transform="translate(2 6)"/><g${opt.reveal ? ` clip-path="url(#${p}r${i})"` : ''}><g clip-path="url(#${p}c${i})">${inner}</g><path d="${path}" fill="none" stroke="#3c0a1e" stroke-opacity=".22" stroke-width="1.3"/></g></g>`;
+  body += `<g transform="translate(${n.B[0]} ${n.B[1]}) rotate(${r1(n.ang)})"><path d="${path}" fill="#5a1430" opacity=".26" filter="url(#${p}sh)" transform="translate(2 6)"/><g${opt.reveal ? ` clip-path="url(#${p}r${i})"` : ''}><g clip-path="url(#${p}c${i})"${col.id === 'natural' ? ' opacity=".82"' : ''}>${inner}</g><path d="${path}" fill="none" stroke="#3c0a1e" stroke-opacity=".22" stroke-width="1.3"/></g></g>`;
  });
  return `<defs>${defs}</defs>${body}`;
 };
-// الصور: الإيد بدون أطراف (تنرسم فوكها الأظافر)، وصورة التصميم الأحمر الأصلي، وصورة العين
-const IMG = {bare: 'hand-bare.webp', red: 'hand-red.webp', eye: 'eye-base.webp'};
-const VB = {stage: '170 10 860 700', crop: '200 15 680 680', hero: '120 0 960 700'};
+// الصور: الإيد بأظافر قصيرة طبيعية (تنرسم فوكها الأظافر)، وصورة التصميم الأحمر الأصلي
+const IMG = {bare: 'hand-short.webp', red: 'hand-red.webp'};
+const VB = {stage: '130 30 910 740', crop: '190 60 700 700', hero: '100 30 1000 730'};
 // opt.photo = تحط صورة التصميم الأحمر فوك الرسم (تختفي أول ما تتغيّر الاختيارات)
 const handSVG = (d, p, opt = {}) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${VB[opt.view || 'crop']}" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${opt.label || 'إيد بتصميم ' + describeNails(d)}"><image href="${IMG.bare}" width="1200" height="800"/><g class="nl">${d ? nailLayer(d, p + 'n', opt) : ''}</g>${opt.photo ? `<image class="photo" href="${IMG.red}" width="1200" height="800"/>` : ''}</svg>`;
 
-// العين: صورة حقيقية (1200×800)، الزاوية البرانية يمين، وخط الجفن الفوكاني منحنى بيزيه مقاس على الصورة
-const EYE = {p0: [270, 538], c1: [414, 387], c2: [733, 330], p3: [880, 506]};
-const bez = (t, a, b, c, d) => { const u = 1 - t; return u * u * u * a + 3 * u * u * t * b + 3 * u * t * t * c + t * t * t * d; };
-const bezD = (t, a, b, c, d) => { const u = 1 - t; return 3 * u * u * (b - a) + 6 * u * t * (c - b) + 3 * t * t * (d - c); };
-const lidPt = t => [bez(t, EYE.p0[0], EYE.c1[0], EYE.c2[0], EYE.p3[0]), bez(t, EYE.p0[1], EYE.c1[1], EYE.c2[1], EYE.p3[1])];
-const lidTan = t => { const x = bezD(t, EYE.p0[0], EYE.c1[0], EYE.c2[0], EYE.p3[0]), y = bezD(t, EYE.p0[1], EYE.c1[1], EYE.c2[1], EYE.p3[1]), l = Math.hypot(x, y) || 1; return [x / l, y / l]; };
-// شعرة وحدة: تطلع من خط الجفن لبرة وتتلولب لفوك. ترجع المسار كامل ونص الجذر (أثخن) حتى تبين الشعرة مدبّبة
-const lashPath = (t, len, spread, jit) => {
- const [x, y] = lidPt(t), [tx, ty] = lidTan(t);
- let nx = ty, ny = -tx; if (ny > 0) { nx = -nx; ny = -ny; }
- const k = 0.1 + 1.1 * t * t;
- let dx = nx + tx * k, dy = ny + ty * k; const l = Math.hypot(dx, dy); dx /= l; dy /= l;
- let a = Math.atan2(dy, dx) + ((spread || 0) + (jit || 0)) * Math.PI / 180;
- dx = Math.cos(a); dy = Math.sin(a);
- const up = -Math.PI / 2, a2 = a + (up - a) * 0.62 - 0.12;
- const cx = x + dx * len * 0.58, cy = y + dy * len * 0.58;
- const ex = cx + Math.cos(a2) * len * 0.52, ey = cy + Math.sin(a2) * len * 0.52;
- // نص المنحنى الأول (de Casteljau عند 0.5)
- const mx = (x + cx) / 2, my = (y + cy) / 2, hx2 = (cx + ex) / 2, hy2 = (cy + ey) / 2, px = (mx + hx2) / 2, py = (my + hy2) / 2;
- return {d: `M${r1(x)} ${r1(y)}Q${r1(cx)} ${r1(cy)} ${r1(ex)} ${r1(ey)}`, b: `M${r1(x)} ${r1(y)}Q${r1(mx)} ${r1(my)} ${r1(px)} ${r1(py)}`};
-};
-const LMUL = {short: .74, medium: 1, long: 1.3};
-const lashSet = (l, seed) => {
- const out = [], mul = LMUL[l.len] || 1;
- let s = seed || 7; const rnd = () => { s = (s * 9301 + 49297) % 233280; return s / 233280; };
- const base = t => (44 + 66 * Math.pow(t, 1.25)) * mul;
- const add = (t, len, sp, w) => { const p = lashPath(t, len, sp, (rnd() - .5) * 6); out.push({d: p.d, b: p.b, w}); };
- if (l.type === 'corner') {
-  for (let t = .5; t <= .985; t += .011) add(t, base(t) * (0.9 + rnd() * .18), 0, 2.3);
- } else if (l.type === 'weekly') {
-  for (let t = .06; t <= .97; t += .065) for (let k = -3; k <= 3; k++) add(t + k * .003, base(t) * (0.84 + rnd() * .22), k * 4.2, 1.5);
- } else if (l.type === 'classic') {
-  for (let t = .04; t <= .985; t += .014) add(t, base(t) * (0.92 + rnd() * .12), 0, 2.5);
- } else if (l.type === 'hybrid') {
-  let j = 0;
-  for (let t = .04; t <= .985; t += .015, j++) { add(t, base(t) * (0.92 + rnd() * .12), 0, 2.3); if (j % 2) for (const sp of [-7, 7]) add(t, base(t) * (0.85 + rnd() * .12), sp, 1.1); }
- } else {
-  for (let t = .04; t <= .985; t += .016) for (const sp of [-10, -5, 0, 5, 10]) add(t, base(t) * (1.02 + rnd() * .16), sp, .95);
- }
- return out;
-};
-const eyeSVG = (l, p, opt = {}) => {
- let ext = '';
- if (l) lashSet(l, 11).forEach((s, i) => { const dl = `style="--d:${Math.min(i * 4, 1100)}"`; ext += `<path class="lash" pathLength="1" ${dl} d="${s.d}" stroke-width="${r1(s.w * .55)}"/><path class="lash" pathLength="1" ${dl} d="${s.b}" stroke-width="${s.w}"/>`; });
- return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${opt.crop ? '265 100 700 700' : '180 150 840 600'}" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${l ? 'عين وياها ' + describeLashes(l) : 'عين'}"><image href="${IMG.eye}" width="1200" height="800"/><g class="lashes${opt.anim ? ' drawing' : ''}" fill="none" stroke="#0d0709" stroke-linecap="round" stroke-opacity=".93">${ext}</g></svg>`;
-};
+// الرموش: صور حقيقية جاهزة لنفس العين ونفس الكادر (1200×800)، صورة لكل نوع وطول
+const LASH_FILE = {corner: 'cat', weekly: 'weekly', classic: 'classic', hybrid: 'hybrid', volume: 'volume'};
+const lashImg = l => `lash-${LASH_FILE[l && l.type] || 'classic'}${l && l.len === 'short' ? '-short' : l && l.len === 'long' ? '-long' : ''}.webp`;
+const lashIconImg = t => `lash-${LASH_FILE[t] || 'classic'}-icon.webp`;
+const EYE_VB = {stage: '120 110 960 686', crop: '260 70 730 730'};
+const eyeSVG = (l, p, opt = {}) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${EYE_VB[opt.crop ? 'crop' : 'stage']}" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${l ? 'عين وياها ' + describeLashes(l) : 'عين'}"><image class="ly on" href="${lashImg(l)}" width="1200" height="800"/></svg>`;
 // RENDER-END
 // ===== الإعدادات العامة =====
 const REAL = !!(CLINIC_BACKEND.url && CLINIC_BACKEND.anonKey);
@@ -1293,29 +1504,35 @@ const thumbOf = (d, p) => {
  if (!d) return '';
  return d.k === 'lashes' ? eyeSVG(d, p, {crop: true}) : handSVG(d, p, {view: 'crop'});
 };
-const shapeIcon = s => {
- const g = nailCmds(18, 22, s, 'medium');
- return `<svg viewBox="-12 ${Math.floor(g.tip) - 3} 24 ${Math.ceil(-g.tip) + 6}" aria-hidden="true"><path d="${cmdStr(g.cmds)}" fill="currentColor" opacity=".85"/></svg>`;
-};
+const shapeIcon = s => `<img class="sh-ic" src="shape-${s}.webp" alt="" width="120" height="120" decoding="async">`;
+// صور الخدمات والأزرار الحقيقية
+const svcImg = id => 'svc-' + String(id || '').replace(/[^\w]/g, '') + '.webp';
+const SVC_IMG_IDS = ['n_mani', 'n_pedi', 'n_strength', 'n_gel', 'n_gelrm', 'n_acrylic', 'n_builder', 'n_polygel', 'n_tips', 'n_fill', 'a_french', 'a_ombre', 'a_chrome', 'a_cateye', 'a_flower', 'a_stones', 'l_corner', 'l_weekly', 'l_classic', 'l_hybrid', 'l_volume', 'l_fill', 'l_lift', 'l_remove'];
+const hasSvcImg = id => SVC_IMG_IDS.includes(id);
+// صورة تمثّل حجز: الإضافة (التصميم) إذا موجودة، وإلا أول خدمة
+const bookingImg = items => { const ids = (items || []).map(i => i && (i.id || i)).filter(hasSvcImg); const add = ids.filter(id => id.startsWith('a_') && id !== 'a_stones'); return ids.length ? svcImg(add[0] || ids[0]) : ''; };
 
 // ===== الرئيسية =====
 let homeTab = 'nails';
 const renderServices = () => {
  const list = GROUPS[homeTab].flatMap(([g]) => ST.services.filter(s => s.cat === homeTab && s.grp === g && !s.hidden));
- $('#svcList').innerHTML = list.length ? `<div class="cards">${list.map((s, i) => `<button type="button" class="card svc${s.add ? ' add' : ''}" style="--i:${i}" data-svc="${esc(s.id)}" title="${esc(s.note || '')}"><span class="ic">${icon(s.ic || (homeTab === 'nails' ? 'i-nail' : 'i-eye'))}</span><h3>${esc(s.name)}</h3><span class="pr">${s.add ? '+' : ''}${money(s.price)}</span></button>`).join('')}</div>` : '<p class="note">ماكو خدمات بهذا القسم هسه.</p>';
+ $('#svcList').innerHTML = list.length ? `<div class="cards">${list.map((s, i) => `<button type="button" class="card svc${s.add ? ' add' : ''}" style="--i:${i}" data-svc="${esc(s.id)}" aria-label="${esc(s.name)}، ${money(s.price)}">${hasSvcImg(s.id) ? `<span class="sp"><img src="${svcImg(s.id)}" alt="" width="350" height="350" loading="lazy" decoding="async"></span>` : `<span class="sp none"></span>`}<h3>${esc(s.name)}</h3><span class="pr">${s.add ? moneyAdd(s.price) : money(s.price)}</span></button>`).join('')}</div>` : '<p class="note">ماكو خدمات بهذا القسم هسه.</p>';
  $('#tabNails').setAttribute('aria-selected', homeTab === 'nails'); $('#tabLashes').setAttribute('aria-selected', homeTab === 'lashes');
 };
+// «من شغلي» قبل ما الفنّانة ترفع صورها: صور حقيقية من ملفات التصاميم
+const GAL_DEMO = [['svc-a_flower.webp', 'أحمر ويا رسم ورد'], ['svc-a_chrome.webp', 'كروم'], ['svc-a_french.webp', 'فرنش'], ['svc-a_cateye.webp', 'عين القطة'], ['svc-a_ombre.webp', 'أومبري وردي'], ['svc-a_stones.webp', 'نيود ويا أحجار']].map(([src, cap]) => ({src, cap}));
+let GAL = [];
 const renderGallery = () => {
  const g = ST.gallery.filter(x => x && x.src);
  if (g.length) {
-  $('#gallery').innerHTML = g.map(x => `<figure><img src="${esc(x.src)}" alt="${esc(x.cap || 'من شغل الفنّانة')}" loading="lazy">${x.cap ? `<figcaption>${esc(x.cap)}</figcaption>` : ''}</figure>`).join('');
+  GAL = g.map(x => ({src: x.src, cap: x.cap || ''}));
   $('#galNote').hidden = true;
  } else {
-  $('#gallery').innerHTML = PRESETS.map((x, i) => `<figure>${handSVG(x.d, 'gp' + i, {view: 'crop', label: x.cap})}<figcaption>${esc(x.cap)}</figcaption></figure>`).join('');
+  GAL = GAL_DEMO.slice();
   $('#galNote').hidden = false;
  }
+ $('#gallery').innerHTML = GAL.map((x, i) => `<figure><button type="button" class="gbtn" data-gi="${i}" aria-label="افتحي الصورة كبيرة${x.cap ? '، ' + esc(x.cap) : ''}"><img src="${esc(x.src)}" alt="${esc(x.cap || 'من شغل الفنّانة')}" loading="lazy" decoding="async"></button>${x.cap ? `<figcaption>${esc(x.cap)}</figcaption>` : ''}</figure>`).join('');
 };
-const HERO = {k: 'nails', shape: 'almond', len: 'long', color: 'pink', design: 'chrome'};
 let rid = 0;
 // منصة الإيد: الصورة تنرسم مرة، وطبقة الصبغ الجديدة تنصب فوك القديمة ظفر ورا ظفر
 const buildStage = (el, view, photo) => { el.innerHTML = handSVG(null, 'st' + (++rid), {view: view || 'stage', label: 'إيد', photo}); return el.querySelector('.nl'); };
@@ -1341,7 +1558,6 @@ const paint = (el, d, animate, view, photo) => {
  };
  requestAnimationFrame(step);
 };
-const heroCycle = () => paint($('#heroHand'), HERO, true, 'hero');
 
 // ===== جرّبي على إيدج =====
 // أول ما تنفتح: صورة التصميم الأحمر (لوز طويل كرزي ويا ورد)، وأي تغيير يبدّلها للرسم
@@ -1349,25 +1565,23 @@ const TRY0 = {k: 'nails', shape: 'almond', len: 'long', color: 'cherry', design:
 const TRY = Object.assign({orig: true}, TRY0);
 const resetTry = () => { Object.assign(TRY, TRY0, {orig: true}); };
 const tryIds = () => {
- const ids = [needsExt(TRY) ? (svcById(TRY.ext) ? TRY.ext : EXT_IDS.find(svcById) || 'n_acrylic') : 'n_gel'];
+ // بدون لون ولا تصميم ولا أحجار = مناكير (تشكيل الظفر بس)
+ const plain = !TRY.color && !DESIGN_ADDON[TRY.design] && !TRY.stones;
+ const ids = [needsExt(TRY) ? (svcById(TRY.ext) ? TRY.ext : EXT_IDS.find(svcById) || 'n_acrylic') : plain ? 'n_mani' : 'n_gel'];
  if (DESIGN_ADDON[TRY.design]) ids.push(DESIGN_ADDON[TRY.design]);
  if (TRY.stones) ids.push('a_stones');
  return ids.filter(svcById);
 };
-// أيقونة نوع الرموش: خط جفن وشعرات بكثافة النوع
-const lashIcon = t => {
- const n = {corner: 7, weekly: 5, classic: 8, hybrid: 11, volume: 15}[t] || 8, from = t === 'corner' ? .5 : 0;
- let p = '';
- for (let k = 0; k < n; k++) { const u = from + (1 - from) * (n === 1 ? .5 : k / (n - 1)), x = 4 + u * 26, y = 20 - Math.sin(u * Math.PI) * 7, a = -1.9 + u * 1.15, l = (t === 'volume' ? 9 : 7.5) * (.7 + u * .45); p += `M${r1(x)} ${r1(y)}l${r1(Math.cos(a) * l)} ${r1(Math.sin(a) * l)}`; if (t === 'weekly' || (t === 'hybrid' && k % 2)) p += `M${r1(x)} ${r1(y)}l${r1(Math.cos(a - .35) * l * .9)} ${r1(Math.sin(a - .35) * l * .9)}M${r1(x)} ${r1(y)}l${r1(Math.cos(a + .35) * l * .9)} ${r1(Math.sin(a + .35) * l * .9)}`; }
- return `<svg viewBox="0 0 34 26" aria-hidden="true"><path d="M3 21Q17 6 31 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="${p}" fill="none" stroke="#2b1418" stroke-width="${t === 'volume' ? .7 : 1}" stroke-linecap="round"/></svg>`;
-};
+// أيقونة نوع الرموش: صورة شريط الرموش الحقيقي على كارت أبيض
+const lashIcon = t => `<img class="lt-ic" src="${lashIconImg(t)}" alt="" width="46" height="46" decoding="async">`;
 const optBtns = (list, cur, attr, extra) => list.map(([id, name]) => `<button type="button" class="opt${extra ? ' ' + extra : ''}" data-${attr}="${id}" aria-pressed="${id === cur}">${extra === 'shape' ? shapeIcon(id) : extra === 'ltype' ? lashIcon(id) : ''}<span>${esc(name)}</span></button>`).join('');
+// تصاميم التجربة: صور حقيقية، والأحجار إضافة تنضاف ويا أي تصميم
+const DESIGN_CARDS = [['french', 'فرنش'], ['ombre', 'أومبري'], ['chrome', 'كروم'], ['cateye', 'عين القطة'], ['flower', 'رسم ورد'], ['stones', 'أحجار']];
 const renderTry = animate => {
  $('#optShape').innerHTML = optBtns(SHAPES, TRY.shape, 'shape', 'shape');
  $('#optLen').innerHTML = optBtns(LENS, TRY.len, 'len');
- $('#optColor').innerHTML = COLORS.map(c => `<button type="button" class="dotc${c.id === 'gold' ? ' gl' : ''}" data-color="${c.id}" aria-pressed="${c.id === TRY.color}" aria-label="${esc(c.name)}" title="${esc(c.name)}" style="background:${c.c}"></button>`).join('');
- $('#optDesign').innerHTML = optBtns(DESIGNS, TRY.design, 'design');
- $('#optStones').setAttribute('aria-pressed', TRY.stones);
+ $('#optColor').innerHTML = COLORS.map(c => `<button type="button" class="bottle" data-color="${c.id}" aria-pressed="${c.id === TRY.color}" aria-label="${esc(c.name)}"><img src="polish-${c.id}.webp" alt="" width="180" height="180" decoding="async"><span>${esc(c.name)}</span></button>`).join('');
+ $('#optDesign').innerHTML = DESIGN_CARDS.map(([id, name]) => `<button type="button" class="dcard" data-design="${id}" aria-pressed="${id === 'stones' ? !!TRY.stones : id === TRY.design}"><img src="des-${id}.webp" alt="" width="200" height="200" decoding="async"><span>${esc(name)}</span></button>`).join('');
  const ext = needsExt(TRY);
  $('#extWrap').hidden = !ext;
  $('#optExt').innerHTML = EXT_IDS.filter(svcById).map(id => `<option value="${id}"${id === TRY.ext ? ' selected' : ''}>${esc(svcById(id).name)} · ${money(svcById(id).price)}</option>`).join('');
@@ -1391,8 +1605,37 @@ const renderLashes = animate => {
  $('#lashExplain').textContent = s ? (s.note || '') + (LASH.type === 'corner' ? ' تنحط بالزاوية البرانية بس.' : '') : 'هذي الخدمة موقّفة هسه.';
  $('#lashDur').textContent = s ? fmtDur(s.dur) : '—'; $('#lashTot').textContent = s ? money(s.price) : '—';
  $('#lashBook').disabled = !s;
- $('#eyeStage').innerHTML = eyeSVG(LASH, 'ey' + (++rid), {anim: animate !== false && !REDUCE});
+ showLash();
 };
+// صور الرموش: تحميل مسبق ونقلة ناعمة بين الصور بلا رمشة
+const LASH_PRE = {};
+const loadLash = f => LASH_PRE[f] || (LASH_PRE[f] = new Promise(res => {
+ const i = new Image(), done = () => res(f);
+ i.onload = () => (i.decode ? i.decode().catch(() => {}) : Promise.resolve()).then(done);
+ i.onerror = done; i.src = f;
+}));
+const preloadLashType = t => ['short', 'medium', 'long'].forEach(len => loadLash(lashImg({type: t, len})));
+const preloadAllLashes = () => LTYPES.forEach(x => preloadLashType(x[0]));
+let lashShown = '';
+const showLash = () => {
+ const st = $('#eyeStage'), f = lashImg(LASH);
+ preloadLashType(LASH.type);
+ let svg = st.querySelector('svg');
+ if (!svg) { st.innerHTML = eyeSVG(LASH, 'ey' + (++rid)); lashShown = f; return; }
+ svg.setAttribute('aria-label', 'عين وياها ' + describeLashes(LASH));
+ if (f === lashShown) return;
+ lashShown = f;
+ loadLash(f).then(() => {
+  if (f !== lashShown || !svg.isConnected) return;
+  const im = document.createElementNS('http://www.w3.org/2000/svg', 'image');
+  im.setAttribute('class', 'ly'); im.setAttribute('href', f); im.setAttribute('width', '1200'); im.setAttribute('height', '800');
+  svg.appendChild(im);
+  im.getBoundingClientRect();
+  requestAnimationFrame(() => im.classList.add('on'));
+  setTimeout(() => { if (svg.lastElementChild === im) while (im.previousElementSibling) im.previousElementSibling.remove(); }, 420);
+ });
+};
+if (typeof window !== 'undefined' && window.addEventListener) window.addEventListener('load', () => setTimeout(() => (window.requestIdleCallback || (fn => setTimeout(fn, 1)))(preloadAllLashes), 1200));
 
 // ===== الحجز =====
 const CART = {ids: [], design: null};
@@ -1400,14 +1643,15 @@ const BK = {day: '', time: '', taken: [], notifyOk: false};
 const setCart = (ids, design) => { CART.ids = ids.filter(svcById); CART.design = cleanDesign(design); BK.time = ''; };
 const go = h => { if (location.hash === '#' + h) route(); else location.hash = h; };
 const renderSvcPick = () => {
- $('#svcPick').innerHTML = ['nails', 'lashes'].map(cat => `<p class="grp">${cat === 'nails' ? 'أظافر' : 'رموش'}</p>` + ST.services.filter(s => s.cat === cat && !s.hidden).map(s => `<label><input type="checkbox" value="${esc(s.id)}"${CART.ids.includes(s.id) ? ' checked' : ''}><span>${esc(s.name)}</span><em>${s.add ? '+' : ''}${money(s.price)}</em></label>`).join('')).join('');
+ $('#svcPick').innerHTML = ['nails', 'lashes'].map(cat => `<p class="grp">${cat === 'nails' ? 'أظافر' : 'رموش'}</p>` + ST.services.filter(s => s.cat === cat && !s.hidden).map(s => `<label><input type="checkbox" value="${esc(s.id)}"${CART.ids.includes(s.id) ? ' checked' : ''}><span>${esc(s.name)}</span><em>${s.add ? moneyAdd(s.price) : money(s.price)}</em></label>`).join('')).join('');
  updSvcSum();
 };
 const updSvcSum = () => { const t = tot(CART.ids); $('#svcSum').textContent = t.list.length ? money(t.price) + '، ' + fmtDur(t.dur) : ''; };
 const renderSummary = () => {
  const t = tot(CART.ids), th = $('#sumThumb'), has = t.list.length > 0;
  $('#svcOpen').hidden = has; $('#sumCard').hidden = !has;
- if (CART.design) { th.hidden = false; th.innerHTML = thumbOf(CART.design, 'sm' + (++rid)); } else { th.hidden = true; th.innerHTML = ''; }
+ const bi = bookingImg(t.list);
+ if (CART.design) { th.hidden = false; th.innerHTML = thumbOf(CART.design, 'sm' + (++rid)); } else if (bi) { th.hidden = false; th.innerHTML = `<img src="${bi}" alt="" width="350" height="350" decoding="async">`; } else { th.hidden = true; th.innerHTML = ''; }
  if (has) {
   $('#sumHead').textContent = CART.design ? 'التصميم المختار' : 'الخدمة المختارة';
   $('#sumTitle').textContent = CART.design ? (CART.design.k === 'lashes' ? describeLashes(CART.design) : 'أظافر ' + describeNails(CART.design)) : t.list.map(s => s.name).join(' + ');
@@ -1423,7 +1667,7 @@ const renderDays = () => {
  const dur = curDur() || (+ST.step || 30), now = new Date(), list = daysList();
  const info = list.map(k => { const s = slotsFor(k, dur, ST, BK.taken, now); return {k, off: s === null, free: s ? s.filter(x => x.ok).length : 0}; });
  if (!BK.day || !info.some(x => x.k === BK.day && !x.off)) { const f = info.find(x => x.free) || info.find(x => !x.off); BK.day = f ? f.k : ''; }
- $('#days').innerHTML = info.map(x => { const d = parseKey(x.k); return `<button type="button" class="day${x.off ? ' off' : ''}" data-day="${x.k}" aria-pressed="${x.k === BK.day}" aria-label="${esc(fmtDay(x.k))}${x.off ? '، عطلة' : x.free ? '' : '، مليان'}"${x.off ? ' disabled' : ''}><b>${DAYS[d.getDay()]}</b><small>${x.off ? 'عطلة' : d.getDate()}${!x.off && !x.free ? '، مليان' : ''}</small></button>`; }).join('');
+ $('#days').innerHTML = info.map(x => { const d = parseKey(x.k); return `<button type="button" class="day${x.off ? ' off' : ''}" data-day="${x.k}" aria-pressed="${x.k === BK.day}" aria-label="${esc(fmtDay(x.k))}${x.off ? '، عطلة' : x.free ? '' : '، مليان'}"${x.off ? ' disabled' : ''}><small>${DAYS[d.getDay()]}</small><b>${d.getDate()}</b>${x.off ? '<em>عطلة</em>' : !x.free ? '<em>مليان</em>' : ''}</button>`; }).join('');
  renderTimes();
 };
 const renderTimes = () => {
@@ -1501,7 +1745,13 @@ const submitBooking = async e => {
   if (!REAL && LS.get('pn-artist-notify', false)) showNote('حجز جديد: ' + b.name, b.service + '، ' + fmtDay(b.day) + ' ' + fmtTime(b.time), './?tab=bookings#admin');
   const msg = msgToArtist(b), link = ST.wa ? waLink(ST.wa, msg) : '';
   if (link) { if (pre) pre.location.href = link; else openLink(link); }
-  $('#doneTxt').textContent = b.service + '، ' + fmtDay(b.day) + ' الساعة ' + fmtTimeLong(b.time) + '. المجموع ' + money(b.total) + '، كاش عند الموعد.';
+  $('#doneSvc').textContent = b.service;
+  $('#doneDay').textContent = fmtDay(b.day);
+  $('#doneTime').textContent = fmtTimeLong(b.time);
+  const dImg = bookingImg(b.items);
+  $('#donePic').innerHTML = b.design ? thumbOf(b.design, 'dn' + (++rid)) : dImg ? `<img src="${dImg}" alt="" width="350" height="350">` : '';
+  $('#donePic').hidden = !$('#donePic').innerHTML;
+  $('#doneTxt').textContent = 'المجموع ' + money(b.total) + '، كاش عند الموعد.';
   $('#doneWa').hidden = !link; if (link) $('#doneWa').href = link;
   $('#doneWaHint').textContent = link ? 'إذا ما انفتح الواتساب، اضغطي الزر حتى تدزين تفاصيل الحجز للفنّانة. حجزج محفوظ بكل الأحوال.' : (REAL ? 'حجزج محفوظ، والفنّانة تشوفه بلوحتها.' : 'نموذج تجريبي: رقم واتساب الفنّانة ما منحط بعد، فالرسالة ما تنفتح. حجزج محفوظ على هذا الجهاز.');
   resetBooking();
@@ -1516,25 +1766,28 @@ const submitBooking = async e => {
 
 // ===== مواعيدي =====
 const ST_TXT = {new: 'تنتظر التأكيد', confirmed: 'تأكد', rejected: 'اعتذرت الفنّانة'};
+// شارة الحالة بمواعيدي: مؤكد أخضر، بالانتظار ذهبي، ملغي أحمر فاتح، خلص رمادي للي فاتت
+const badgeOf = (st, past) => st === 'rejected' ? ['bad', 'ملغي'] : past ? ['old', 'خلص'] : st === 'confirmed' ? ['ok', 'مؤكد'] : ['wait', 'بالانتظار'];
 let mineHL = '';
 const renderMine = async () => {
  const list = LS.get('pn-mine', []);
- if (!list.length) { $('#mineList').innerHTML = `<div class="panel" style="text-align:center"><p>ما عندج حجوزات من هذا الموبايل بعد.</p><a class="btn btn-p shiny" href="#book">${icon('i-cal')}احجزي موعدج</a></div>`; return; }
+ if (!list.length) { $('#mineList').innerHTML = `<div class="panel empty3d"><p>ما عندج حجوزات من هذا الموبايل بعد.</p><a class="btn btn-p shiny" href="#book"><img class="bi" src="btn-book.webp" alt="" width="34" height="34">احجزي موعدج</a></div>`; return; }
  let rows = [];
  try { rows = await DB.mine(list); } catch (e) { $('#mineList').innerHTML = '<p class="note">ما كدرنا نجيب حالة الحجوزات، تأكدي من النت.</p>'; return; }
  rows.sort((a, b) => (b.day + b.time).localeCompare(a.day + a.time));
  const today = keyOf(new Date());
  $('#mineList').innerHTML = rows.map(b => {
-  const past = b.day < today, st = b.status || 'new';
-  return `<div class="mcard${b.id === mineHL ? ' hl' : ''}" id="m-${esc(b.id)}"><div class="thumb">${b.design ? thumbOf(b.design, 'mn' + (++rid)) : `<span class="ic">${icon('i-cal')}</span>`}</div><div style="flex:1;min-width:0">
-   <span class="st ${esc(st)}">${ST_TXT[st] || ''}</span>
-   <h3 style="margin:4px 0 2px;font-size:16px">${esc(b.service)}</h3>
-   <p style="margin:0;font-weight:700">${esc(fmtDay(b.day))}، ${esc(fmtTimeLong(b.time))}${past ? ' (فات)' : ''}</p>
-   ${b.total ? `<p style="margin:0;color:var(--muted)">${money(b.total)}، كاش عند الموعد</p>` : ''}
+  const past = b.day < today, st = b.status || 'new', [bc, bt] = badgeOf(st, past), im = bookingImg(b.items);
+  return `<div class="mcard${b.id === mineHL ? ' hl' : ''}${past ? ' past' : ''}" id="m-${esc(b.id)}"><div class="mtxt">
+   <h3>${esc(b.service)}</h3>
+   <p class="mrow"><img src="btn-book.webp" alt="" width="22" height="22">${esc(fmtDay(b.day))}</p>
+   <p class="mrow"><img src="ico-clock.webp" alt="" width="96" height="96" decoding="async">${esc(fmtTimeLong(b.time))}</p>
+   <span class="st2 ${bc}">${bt}</span>
+   ${b.total ? `<p class="mmon">${money(b.total)}، كاش عند الموعد</p>` : ''}
    ${st === 'confirmed' && !past ? '<p class="hint" style="margin:4px 0 0">العنوان يوصلج من الفنّانة بالواتساب.</p>' : ''}
    ${st === 'rejected' ? `<button class="btn btn-o btn-x" type="button" data-again="${esc(b.id)}" style="margin-top:6px">اختاري وقت ثاني</button>` : ''}
    ${st !== 'rejected' && !past && ST.wa ? `<a class="btn btn-q btn-x" style="margin-top:6px" target="_blank" rel="noopener" href="${esc(waLink(ST.wa, 'هلا، أريد ألغي أو أغيّر موعدي: ' + b.service + '، ' + fmtDay(b.day) + ' ' + fmtTimeLong(b.time) + '. الاسم: ' + (b.name || '')))}">${icon('i-wa')}تغيير أو إلغاء</a>` : ''}
-  </div></div>`;
+  </div><div class="mpic">${im ? `<img src="${im}" alt="" width="350" height="350" loading="lazy" decoding="async">` : b.design ? thumbOf(b.design, 'mn' + (++rid)) : ''}</div></div>`;
  }).join('') || '<p class="note">ما لكينا الحجوزات، يمكن انمسحت.</p>';
  if (mineHL) { const el = document.getElementById('m-' + mineHL); if (el) el.scrollIntoView({block: 'center'}); }
  checkStatusChanges(rows);
@@ -1648,7 +1901,7 @@ const paneServices = () => {
   <input class="in" data-f="price" type="number" inputmode="numeric" min="0" step="500" value="${+s.price}" aria-label="السعر بالدينار">
   <input class="in" data-f="dur" type="number" inputmode="numeric" min="5" step="5" value="${+s.dur}" aria-label="المدة بالدقايق">
   <input class="in nt" data-f="note" value="${esc(s.note || '')}" maxlength="140" placeholder="سطر توضيح (اختياري)" aria-label="سطر توضيح">
-  <div class="tools"><label><input type="checkbox" class="chk" data-f="hidden"${s.hidden ? ' checked' : ''}> موقّفة</label><span style="color:var(--muted)">${money(s.price)} · ${fmtDur(s.dur)}</span>${s.id.startsWith('c_') ? `<button class="btn btn-q btn-x" type="button" data-del="${i}">حذف</button>` : ''}</div>
+  <div class="tools"><label><input type="checkbox" class="chk" data-f="hidden"${s.hidden ? ' checked' : ''}> موقّفة</label><span style="color:var(--muted)">${s.add ? moneyAdd(s.price) : money(s.price)} · ${fmtDur(s.dur)}</span>${s.id.startsWith('c_') ? `<button class="btn btn-q btn-x" type="button" data-del="${i}">حذف</button>` : ''}</div>
  </div>` : '').join('') + `<button class="btn btn-q btn-x" type="button" data-addsvc="${cat}|${g}">+ خدمة جديدة هنا</button>`).join('')).join('');
 };
 const paneHours = () => {
@@ -1817,7 +2070,7 @@ const FX = {on: false, p: [], cv: null, c: null};
 const startFx = () => {
  const cv = $('#fx'); FX.cv = cv; FX.c = cv.getContext('2d');
  const size = () => { const d = Math.min(2, devicePixelRatio || 1); cv.width = innerWidth * d; cv.height = innerHeight * d; FX.c.setTransform(d, 0, 0, d, 0, 0); };
- size(); addEventListener('resize', () => { size(); fitBrand(); if (REDUCE) drawFx(0); });
+ size(); addEventListener('resize', () => { size(); fitBrand(); moveInd(); if (REDUCE) drawFx(0); });
  const n = REDUCE ? 14 : LITE ? 12 : 30;
  FX.p = Array.from({length: n}, (_, i) => ({x: Math.random() * innerWidth, y: Math.random() * innerHeight, r: 1.5 + Math.random() * 3, s: .15 + Math.random() * .45, ph: Math.random() * 6.3, star: i % 3 === 0, gold: i % 2 === 0}));
  if (REDUCE) { drawFx(0); return; }
@@ -1837,11 +2090,11 @@ const drawFx = t => {
 };
 const tilt = (x, y) => { // x,y من -1 لـ 1
  if (LITE) return;
- $$('.hand-stage').forEach(h => { h.style.setProperty('--px', x.toFixed(3)); h.style.setProperty('--py', y.toFixed(3)); });
+ $$('.hand-stage,.hpic').forEach(h => { h.style.setProperty('--px', x.toFixed(3)); h.style.setProperty('--py', y.toFixed(3)); });
  colorBrand((x + 1) / 2);
 };
 const ripple = e => {
- const b = e.target.closest('.btn,.opt,.day,.time,.dotc,.card,.tab,.atab'); if (!b || b.disabled || REDUCE) return;
+ const b = e.target.closest('.btn,.opt,.day,.time,.dotc,.card,.tab,.atab,.tile3d,.bottle,.dcard'); if (!b || b.disabled || REDUCE) return;
  const r = b.getBoundingClientRect(), s = Math.max(r.width, r.height) * 2.2, d = document.createElement('span');
  d.className = 'ripple'; d.style.cssText = `width:${s}px;height:${s}px;left:${e.clientX - r.left - s / 2}px;top:${e.clientY - r.top - s / 2}px`;
  if (getComputedStyle(b).position === 'static') b.style.position = 'relative';
@@ -1863,6 +2116,15 @@ const openInstall = () => {
 // ===== التنقل =====
 const TITLES = {home: 'Pink Nails', try: 'جرّبي على إيدج', lashes: 'جرّبي الرموش', book: 'احجزي موعدج', mine: 'مواعيدي', admin: 'لوحة الفنّانة'};
 let curView = '';
+// مؤشر الشريط السفلي: كبسولة تنتقل للتبويب المختار
+const moveInd = () => {
+ const nav = $('.bnav'), ind = $('.bnav .ind'), a = $('.bnav [aria-current=page]');
+ if (!nav || !ind) return;
+ if (!a) { ind.style.opacity = '0'; return; }
+ const r = a.getBoundingClientRect(), n = nav.getBoundingClientRect();
+ if (!r.width) return;
+ ind.style.opacity = '1'; ind.style.width = r.width + 'px'; ind.style.transform = `translateX(${r.left - n.left}px)`;
+};
 const route = () => {
  let v = (location.hash || '#home').slice(1).split('?')[0];
  if (!TITLES[v]) v = 'home';
@@ -1871,7 +2133,9 @@ const route = () => {
  $$('[data-nav]').forEach(a => { if (a.dataset.nav === v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
  $('#topTitle').textContent = TITLES[v]; document.title = v === 'home' ? 'Pink Nails · أظافر وردية' : TITLES[v] + ' · Pink Nails';
  if (changed) scrollTo(0, 0);
- if (v === 'home') { if (changed) { heroCycle(); fitBrand(); } }
+ document.body.className = document.body.className.replace(/\bv-\w+/g, '').trim() + ' v-' + v;
+ moveInd();
+ if (v === 'home') { if (changed) fitBrand(); }
  if (v === 'try') renderTry(changed);
  if (v === 'lashes') renderLashes(changed);
  if (v === 'book') renderBook(true);
@@ -1903,19 +2167,63 @@ const wire = () => {
  $('#svcList').addEventListener('click', e => {
   const c = e.target.closest('[data-svc]'); if (!c) return;
   const s = svcById(c.dataset.svc); if (!s) return;
+  openSvcInfo(s, c);
+ });
+ // نافذة الخدمة
+ const si = $('#svcInfo');
+ let siFrom = null, siSvc = null;
+ const openSvcInfo = (s, from) => {
+  siSvc = s; siFrom = from;
+  const img = $('#siImg');
+  if (hasSvcImg(s.id)) { img.src = svcImg(s.id); img.hidden = false; } else { img.removeAttribute('src'); img.hidden = true; }
+  img.alt = s.name;
+  $('#siT').textContent = s.name; $('#siPrice').textContent = s.add ? moneyAdd(s.price) : money(s.price); $('#siDur').textContent = fmtDur(s.dur);
+  $('#siNote').textContent = s.note || (s.add ? 'إضافة على الجل، تنحسب ويا اللون.' : ''); $('#siNote').hidden = !$('#siNote').textContent;
+  si.hidden = false; $('#siBook').focus({preventScroll: true});
+ };
+ const closeSvcInfo = () => { si.hidden = true; if (siFrom && siFrom.isConnected) siFrom.focus({preventScroll: true}); };
+ $('#siClose').onclick = closeSvcInfo;
+ si.addEventListener('click', e => { if (e.target === si) closeSvcInfo(); });
+ si.addEventListener('keydown', e => { if (e.key === 'Escape') closeSvcInfo(); });
+ $('#siBook').onclick = e => {
+  const s = siSvc; if (!s) return;
+  si.hidden = true;
   setCart(s.add ? ['n_gel', s.id] : [s.id], null);
   if (s.add) toast('الإضافة تنحسب ويا الجل، تكدرين تبدلين بالحجز.');
-  go('book');
- });
+  burst(e.clientX, e.clientY, 12); go('book');
+ };
+ // «من شغلي»: الصورة تنفتح كبيرة، ويا سحب وأسهم
+ const lb = $('#lbox'); let lbI = 0, lbFrom = null;
+ const lbShow = i => {
+  if (!GAL.length) return;
+  lbI = (i + GAL.length) % GAL.length; const x = GAL[lbI];
+  $('#lbImg').src = x.src; $('#lbImg').alt = x.cap || 'من شغل الفنّانة';
+  $('#lbCap').textContent = x.cap || ''; $('#lbCap').hidden = !x.cap;
+  $('#lbN').textContent = (lbI + 1) + ' / ' + GAL.length;
+  const one = GAL.length < 2; $('#lbNext').hidden = one; $('#lbPrev').hidden = one;
+  const f = $('#lbFig'); f.classList.toggle('in', false); void f.offsetWidth; f.classList.toggle('in', true);
+ };
+ const lbClose = () => { lb.hidden = true; document.documentElement.classList.toggle('noscroll', false); if (lbFrom && lbFrom.isConnected) lbFrom.focus({preventScroll: true}); };
+ $('#gallery').addEventListener('click', e => { const g = e.target.closest('[data-gi]'); if (!g) return; lbFrom = g; lb.hidden = false; document.documentElement.classList.toggle('noscroll', true); lbShow(+g.dataset.gi); $('#lbClose').focus({preventScroll: true}); });
+ $('#lbClose').onclick = lbClose;
+ $('#lbNext').onclick = () => lbShow(lbI + 1); $('#lbPrev').onclick = () => lbShow(lbI - 1);
+ lb.addEventListener('click', e => { if (e.target === lb || e.target === $('#lbFig')) lbClose(); });
+ lb.addEventListener('keydown', e => { if (e.key === 'Escape') lbClose(); if (e.key === 'ArrowLeft') lbShow(lbI + 1); if (e.key === 'ArrowRight') lbShow(lbI - 1); });
+ let sx = null, sy = 0;
+ lb.addEventListener('touchstart', e => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, {passive: true});
+ lb.addEventListener('touchend', e => { if (sx === null) return; const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy; sx = null; if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) lbShow(lbI + (dx < 0 ? 1 : -1)); }, {passive: true});
  // التجربة
  $('[data-view=try]').addEventListener('click', e => {
   const b = e.target.closest('[data-shape],[data-len],[data-color],[data-design]'); if (!b) return;
   TRY.orig = false;
-  if (b.dataset.shape) TRY.shape = b.dataset.shape; if (b.dataset.len) TRY.len = b.dataset.len; if (b.dataset.color) TRY.color = b.dataset.color; if (b.dataset.design) TRY.design = b.dataset.design;
+  // الشكل والطول دائماً واحد مختار، واللون والتصميم ينشالن بضغطة ثانية ويرجعن بالثالثة
+  if (b.dataset.shape) TRY.shape = b.dataset.shape; if (b.dataset.len) TRY.len = b.dataset.len;
+  if (b.dataset.color) TRY.color = TRY.color === b.dataset.color ? '' : b.dataset.color;
+  if (b.dataset.design === 'stones') TRY.stones = !TRY.stones;
+  else if (b.dataset.design) TRY.design = TRY.design === b.dataset.design ? 'solid' : b.dataset.design;
   renderTry(true);
   const n = $(`[data-${Object.keys(b.dataset)[0]}="${Object.values(b.dataset)[0]}"]`, $('[data-view=try]')); if (n) n.focus({preventScroll: true});
  });
- $('#optStones').onclick = () => { TRY.stones = !TRY.stones; TRY.orig = false; renderTry(true); };
  $('#tryReset').onclick = () => { resetTry(); renderTry(true); $('#tryHand').scrollIntoView({behavior: REDUCE ? 'auto' : 'smooth', block: 'center'}); };
  $('#optExt').onchange = e => { TRY.ext = e.target.value; renderTry(false); };
  $('#tryBook').onclick = e => { const d = Object.assign({}, TRY); delete d.orig; setCart(tryIds(), d); burst(e.clientX, e.clientY, 12); go('book'); };

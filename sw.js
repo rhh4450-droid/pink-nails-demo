@@ -1,6 +1,6 @@
 // عامل الخدمة لـ Pink Nails: يخلي الصفحة تفتح بدون نت، ويستقبل الإشعارات
-const VERSION = 'pn-v2';
-const CORE = ['./', './index.html', './hand-bare.webp', './hand-red.webp', './eye-base.webp', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png'];
+const VERSION = 'pn-v5';
+const CORE = ['./', './index.html', './hand-short.webp', './hand-red.webp', './btn-book.webp', './btn-hand.webp', './btn-eye.webp', './nav-home.webp', './nav-nails.webp', './nav-lashes.webp', './nav-book.webp', './nav-mine.webp', './lash-classic.webp', './lash-cat-icon.webp', './lash-weekly-icon.webp', './lash-classic-icon.webp', './lash-hybrid-icon.webp', './lash-volume-icon.webp', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(VERSION).then(c => c.addAll(CORE).catch(() => {})).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== VERSION).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 // قاعدة البيانات والخدمات الخارجية ما تنحفظ أبد
