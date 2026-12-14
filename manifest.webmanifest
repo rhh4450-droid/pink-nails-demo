@@ -1,0 +1,22 @@
+{
+ "name": "Pink Nails · أظافر وردية",
+ "short_name": "Pink Nails",
+ "description": "احجزي موعد أظافر أو رموش، وجرّبي التصميم على إيدج.",
+ "lang": "ar",
+ "dir": "rtl",
+ "start_url": "./?source=app",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#fde7ee",
+ "theme_color": "#8e1550",
+ "icons": [
+  {"src": "icon-192.png", "sizes": "192x192", "type": "image/png"},
+  {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"},
+  {"src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+ ],
+ "shortcuts": [
+  {"name": "احجزي موعدج", "url": "./#book"},
+  {"name": "مواعيدي", "url": "./#mine"},
+  {"name": "لوحة الفنّانة", "url": "./?tab=bookings#admin"}
+ ]
+}
