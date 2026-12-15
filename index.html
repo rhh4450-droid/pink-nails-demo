@@ -644,6 +644,21 @@ html.lite .hfx .glow{display:none}
 .loc .pic2{width:20px;height:20px;object-fit:contain}
 .place .pic2{width:28px;height:28px;object-fit:contain;flex:none}
 .mrow img[src="ico-clock.webp"],.cel-row img[src="ico-clock.webp"]{width:20px;height:20px;border-radius:0;object-fit:contain}
+/* ===== الطلب 23: المدة والمجموع بسطر واحد، الخط يصغر بدل ما ينقص ===== */
+.bar .kv{gap:6px;padding:8px;min-width:0}
+.bar .kv .kic{width:28px;height:28px}
+.bar .kv>div{flex:1;min-width:0}
+.bar .kv b{display:block;font-size:var(--kvf,clamp(14px,4.3vw,17px));line-height:1.3;white-space:nowrap}
+.si-kv span{min-width:0}
+.si-kv b{display:block;font-size:var(--kvf,17px);white-space:nowrap}
+#svcSum,.cel-row span{min-width:0;overflow-wrap:anywhere}
+/* ===== الطلب 24: صور أظافر حقيقية بدل الرسم ===== */
+.hand-stage .rh{position:relative;width:100%;aspect-ratio:3/2}
+.hand-stage .rh>.rl{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;opacity:0;transition:opacity .2s ease}
+.hand-stage .rh>.rl.on{opacity:1}
+.rt{display:block;width:100%;height:100%}
+.rti{display:block;width:100%;height:100%;object-fit:cover;object-position:45% 50%}
+#tryDesNote{margin-top:8px}
 </style>
 </head>
 <body>
@@ -738,6 +753,7 @@ html.lite .hfx .glow{display:none}
  <div class="wrap try">
   <div class="stage-col">
    <div class="stage-card"><div class="hand-stage" id="tryHand"></div></div>
+   <p class="tip" id="tryDesNote" hidden>صورة التصميم الحقيقية. الشكل والطول اللي تختارينهن ينحسبن بالحجز</p>
    <button class="undo" type="button" id="tryReset" hidden><svg><use href="#i-undo"/></svg>رجّعي التصميم الأصلي</button>
   </div>
   <div class="panel" id="tryPanel">
@@ -1502,7 +1518,11 @@ const pushSubscribe = async () => {
 const thumbOf = (d, p) => {
  d = cleanDesign(d);
  if (!d) return '';
- return d.k === 'lashes' ? eyeSVG(d, p, {crop: true}) : handSVG(d, p, {view: 'crop'});
+ if (d.k === 'lashes') return eyeSVG(d, p, {crop: true});
+ // الطلب 24: صورة حقيقية. التصميم = صورته نفسها، والسادة = صورة الشكل والطول وتنصبغ بالقناع
+ const ds = desImg(d), lbl = esc('إيد بتصميم ' + describeNails(d));
+ if (ds) return `<img class="rti" src="${ds}" alt="${lbl}" width="1200" height="800" decoding="async">`;
+ return `<span class="rt" role="img" aria-label="${lbl}" data-src="${tryImg(d)}" data-mask="${tryMask(d)}" data-color="${esc(d.color)}"><img class="rti" src="${tryImg(d)}" alt="" width="1200" height="800" decoding="async"></span>`;
 };
 const shapeIcon = s => `<img class="sh-ic" src="shape-${s}.webp" alt="" width="120" height="120" decoding="async">`;
 // صور الخدمات والأزرار الحقيقية
@@ -1559,6 +1579,105 @@ const paint = (el, d, animate, view, photo) => {
  requestAnimationFrame(step);
 };
 
+// ===== الطلب 24: صور أظافر حقيقية، والصبغ بالقناع على canvas =====
+const tryImg = d => 'try-' + d.len + '-' + d.shape + '.webp';
+const tryMask = d => 'mask-' + d.len + '-' + d.shape + '.png';
+const desImg = d => d && d.design && d.design !== 'solid' ? 'try-des-' + d.design + '.webp' : d && d.stones ? 'try-des-stones.webp' : '';
+const IMGP = {};
+const loadPic = src => IMGP[src] || (IMGP[src] = new Promise((res, rej) => {
+ const i = new Image();
+ i.onload = () => res(i);
+ i.onerror = () => { delete IMGP[src]; rej(new Error('img ' + src)); };
+ i.src = src;
+}));
+const lruSet = (m, k, v, max) => { m.delete(k); m.set(k, v); while (m.size > max) m.delete(m.keys().next().value); return v; };
+const PIX = new Map(), TINT = new Map();
+// البكسلات الأصلية والقناع والوسيط (ref) مرة وحدة لكل صورة وحجم
+const pixOf = async (src, msrc, w) => {
+ const k = src + '@' + w;
+ if (PIX.has(k)) return lruSet(PIX, k, PIX.get(k), 6);
+ const [im, mk] = await Promise.all([loadPic(src), loadPic(msrc)]);
+ const h = Math.round(w * (im.naturalHeight || 800) / (im.naturalWidth || 1200));
+ const c = document.createElement('canvas'); c.width = w; c.height = h;
+ const x = c.getContext('2d', {willReadFrequently: true});
+ x.drawImage(im, 0, 0, w, h); const base = x.getImageData(0, 0, w, h);
+ x.clearRect(0, 0, w, h); x.drawImage(mk, 0, 0, w, h); const md = x.getImageData(0, 0, w, h).data;
+ const n = w * h, m = new Uint8Array(n), ls = new Float32Array(n), bd = base.data;
+ let cnt = 0;
+ for (let i = 0, j = 0; i < n; i++, j += 4) {
+  m[i] = md[j];
+  if (md[j] > 127) ls[cnt++] = (0.299 * bd[j] + 0.587 * bd[j + 1] + 0.114 * bd[j + 2]) / 255;
+ }
+ const sorted = ls.subarray(0, cnt).sort();
+ const ref = cnt ? sorted[cnt >> 1] || 0.8 : 0.8;
+ return lruSet(PIX, k, {base, m, ref, w, h}, 6);
+};
+// المعادلة من الأمر 24: يبقى اللمعان والظل الحقيقي، و«بدون لون» = #efc6ba مخلوط 55% ويا الأصل
+const tintPix = (p, colorId) => {
+ const nat = colorId === '' || colorId === 'natural', C = hx(colorOf(colorId).c).map(v => v / 255);
+ const s = p.base.data, o = new Uint8ClampedArray(s), m = p.m, ref = p.ref || 0.8;
+ for (let i = 0, j = 0; i < m.length; i++, j += 4) {
+  const mv = m[i]; if (!mv) continue;
+  const a = mv / 255, r = s[j] / 255, g = s[j + 1] / 255, b = s[j + 2] / 255;
+  const lum = 0.299 * r + 0.587 * g + 0.114 * b, sh = Math.min(lum / ref, 1);
+  let sp = (lum - 0.88) / 0.10; sp = sp <= 0 ? 0 : sp >= 1 ? 1 : Math.pow(sp, 1.5);
+  const k1 = sh * (1 - 0.85 * sp), k2 = 0.85 * sp;
+  let R = C[0] * k1 + k2 * Math.max(r, C[0]), G = C[1] * k1 + k2 * Math.max(g, C[1]), B = C[2] * k1 + k2 * Math.max(b, C[2]);
+  if (nat) { R = r * 0.45 + R * 0.55; G = g * 0.45 + G * 0.55; B = b * 0.45 + B * 0.55; }
+  o[j] = (r + (R - r) * a) * 255; o[j + 1] = (g + (G - g) * a) * 255; o[j + 2] = (b + (B - b) * a) * 255;
+ }
+ return new ImageData(o, p.w, p.h);
+};
+const tintedCanvas = async (src, msrc, colorId, w) => {
+ const k = src + '|' + colorId + '@' + w;
+ let data = TINT.get(k);
+ if (data) lruSet(TINT, k, data, 12);
+ else data = lruSet(TINT, k, tintPix(await pixOf(src, msrc, w), colorId), 12);
+ const c = document.createElement('canvas'); c.width = data.width; c.height = data.height;
+ c.getContext('2d').putImageData(data, 0, 0);
+ return c;
+};
+const plainImg = async src => { const im = new Image(); im.alt = ''; im.width = 1200; im.height = 800; im.src = src; try { await im.decode(); } catch (e) { await loadPic(src); } return im; };
+// مسرح التجربة: إطار 3:2 ثابت، والصورة الجديدة تتلاشى فوك القديمة (~200ms) والقديمة تبقى لحد ما توصل
+let rhTok = 0;
+const realHand = async (el, d) => {
+ const tok = ++rhTok;
+ let box = el.querySelector('.rh');
+ if (!box) { el.innerHTML = '<div class="rh"></div>'; box = el.firstElementChild; }
+ el.setAttribute('role', 'img'); el.setAttribute('aria-label', 'إيد بتصميم ' + describeNails(d));
+ const ds = desImg(d), w = Math.min(1200, Math.round((el.clientWidth || 360) * Math.min(2, window.devicePixelRatio || 1))) || 720;
+ const key = ds || tryImg(d) + '|' + d.color;
+ // حمّل مسبقاً صور الشكل الحالي بالأطوال الثلاثة وأقنعتها
+ LENS.forEach(([l]) => { const x = Object.assign({}, d, {len: l}); loadPic(tryImg(x)).catch(() => {}); loadPic(tryMask(x)).catch(() => {}); });
+ if (box.dataset.k === key) return;
+ let node = null;
+ try { node = ds ? await plainImg(ds) : await tintedCanvas(tryImg(d), tryMask(d), d.color, w); }
+ catch (e) { try { node = await plainImg(ds || tryImg(d)); } catch (e2) { node = null; } }
+ if (tok !== rhTok || !node) return;
+ box.dataset.k = key;
+ node.classList.add('rl');
+ const olds = Array.from(box.children);
+ box.appendChild(node);
+ if (!olds.length || REDUCE) { node.classList.add('on'); olds.forEach(o => o.remove()); return; }
+ requestAnimationFrame(() => requestAnimationFrame(() => node.classList.add('on')));
+ setTimeout(() => olds.forEach(o => o.remove()), 260);
+};
+// الصور الصغيرة (ملخص الحجز، «وصل حجزج!»، «مواعيدي»، لوحة الفنّانة): الصورة البيضاء تبين أول، وبعدين تتبدل بالمصبوغة
+const THUMB_W = 480;
+const hydrateThumbs = () => {
+ document.querySelectorAll('.rt:not([data-done])').forEach(sp => {
+  sp.setAttribute('data-done', '1');
+  tintedCanvas(sp.dataset.src, sp.dataset.mask, sp.dataset.color || '', THUMB_W).then(c => {
+   c.className = 'rti'; const old = sp.querySelector('.rti');
+   if (old) old.replaceWith(c); else sp.appendChild(c);
+  }).catch(() => {});
+ });
+};
+let thumbQ = 0;
+if (typeof MutationObserver !== 'undefined' && typeof document !== 'undefined' && document.documentElement) {
+ try { new MutationObserver(() => { if (!thumbQ) thumbQ = requestAnimationFrame(() => { thumbQ = 0; hydrateThumbs(); }); }).observe(document.documentElement, {childList: true, subtree: true}); } catch (e) {}
+}
+
 // ===== جرّبي على إيدج =====
 // أول ما تنفتح: صورة التصميم الأحمر (لوز طويل كرزي ويا ورد)، وأي تغيير يبدّلها للرسم
 const TRY0 = {k: 'nails', shape: 'almond', len: 'long', color: 'cherry', design: 'flower', stones: false, ext: 'n_acrylic'};
@@ -1575,6 +1694,17 @@ const tryIds = () => {
 // أيقونة نوع الرموش: صورة شريط الرموش الحقيقي على كارت أبيض
 const lashIcon = t => `<img class="lt-ic" src="${lashIconImg(t)}" alt="" width="46" height="46" decoding="async">`;
 const optBtns = (list, cur, attr, extra) => list.map(([id, name]) => `<button type="button" class="opt${extra ? ' ' + extra : ''}" data-${attr}="${id}" aria-pressed="${id === cur}">${extra === 'shape' ? shapeIcon(id) : extra === 'ltype' ? lashIcon(id) : ''}<span>${esc(name)}</span></button>`).join('');
+// الطلب 23: بطاقتي المدة والمجموع بنفس حجم الخط، ويصغر لحد ما النص كله يدخل بسطر واحد
+const fitKV = box => {
+ if (!box) return;
+ const bs = [...box.querySelectorAll('b')];
+ box.style.removeProperty('--kvf');
+ if (!bs.length || !box.offsetWidth) return;
+ let f = parseFloat(getComputedStyle(bs[0]).fontSize) || 17;
+ const over = () => bs.some(b => b.scrollWidth > b.clientWidth + 0.5);
+ while (over() && f > 10) { f -= 0.5; box.style.setProperty('--kvf', f + 'px'); }
+};
+const refitKV = () => { fitKV($('#tryDur') && $('#tryDur').closest('.bar')); fitKV($('#lashDur') && $('#lashDur').closest('.bar')); fitKV($('.si-kv')); };
 // تصاميم التجربة: صور حقيقية، والأحجار إضافة تنضاف ويا أي تصميم
 const DESIGN_CARDS = [['french', 'فرنش'], ['ombre', 'أومبري'], ['chrome', 'كروم'], ['cateye', 'عين القطة'], ['flower', 'رسم ورد'], ['stones', 'أحجار']];
 const renderTry = animate => {
@@ -1587,9 +1717,9 @@ const renderTry = animate => {
  $('#optExt').innerHTML = EXT_IDS.filter(svcById).map(id => `<option value="${id}"${id === TRY.ext ? ' selected' : ''}>${esc(svcById(id).name)} · ${money(svcById(id).price)}</option>`).join('');
  const t = tot(tryIds());
  $('#tryDur').textContent = fmtDur(t.dur); $('#tryTot').textContent = money(t.price);
- const el = $('#tryHand');
- paint(el, TRY, animate !== false, 'stage', true);
- const ph = el.querySelector('.photo'); if (ph) ph.classList.toggle('off', !TRY.orig);
+ fitKV($('#tryDur').closest('.bar'));
+ realHand($('#tryHand'), TRY).catch(() => {});
+ $('#tryDesNote').hidden = !desImg(TRY);
  $('#tryReset').hidden = TRY.orig;
  // لمعة خفيفة على الاختيارات أول مرة بس
  if (!LS.get('pn-try-hint', false)) { LS.set('pn-try-hint', true); const p = $('#tryPanel'); p.classList.add('hint-pulse'); setTimeout(() => p.classList.remove('hint-pulse'), 2800); }
@@ -1604,6 +1734,7 @@ const renderLashes = animate => {
  const s = svcById(lashSvc());
  $('#lashExplain').textContent = s ? (s.note || '') + (LASH.type === 'corner' ? ' تنحط بالزاوية البرانية بس.' : '') : 'هذي الخدمة موقّفة هسه.';
  $('#lashDur').textContent = s ? fmtDur(s.dur) : '—'; $('#lashTot').textContent = s ? money(s.price) : '—';
+ fitKV($('#lashDur').closest('.bar'));
  $('#lashBook').disabled = !s;
  showLash();
 };
@@ -2070,7 +2201,7 @@ const FX = {on: false, p: [], cv: null, c: null};
 const startFx = () => {
  const cv = $('#fx'); FX.cv = cv; FX.c = cv.getContext('2d');
  const size = () => { const d = Math.min(2, devicePixelRatio || 1); cv.width = innerWidth * d; cv.height = innerHeight * d; FX.c.setTransform(d, 0, 0, d, 0, 0); };
- size(); addEventListener('resize', () => { size(); fitBrand(); moveInd(); if (REDUCE) drawFx(0); });
+ size(); addEventListener('resize', () => { size(); fitBrand(); moveInd(); refitKV(); if (REDUCE) drawFx(0); });
  const n = REDUCE ? 14 : LITE ? 12 : 30;
  FX.p = Array.from({length: n}, (_, i) => ({x: Math.random() * innerWidth, y: Math.random() * innerHeight, r: 1.5 + Math.random() * 3, s: .15 + Math.random() * .45, ph: Math.random() * 6.3, star: i % 3 === 0, gold: i % 2 === 0}));
  if (REDUCE) { drawFx(0); return; }
@@ -2179,7 +2310,7 @@ const wire = () => {
   img.alt = s.name;
   $('#siT').textContent = s.name; $('#siPrice').textContent = s.add ? moneyAdd(s.price) : money(s.price); $('#siDur').textContent = fmtDur(s.dur);
   $('#siNote').textContent = s.note || (s.add ? 'إضافة على الجل، تنحسب ويا اللون.' : ''); $('#siNote').hidden = !$('#siNote').textContent;
-  si.hidden = false; $('#siBook').focus({preventScroll: true});
+  si.hidden = false; fitKV($('.si-kv')); $('#siBook').focus({preventScroll: true});
  };
  const closeSvcInfo = () => { si.hidden = true; if (siFrom && siFrom.isConnected) siFrom.focus({preventScroll: true}); };
  $('#siClose').onclick = closeSvcInfo;
@@ -2368,7 +2499,7 @@ const init = async () => {
   navigator.serviceWorker.addEventListener('message', e => { if (e.data && e.data.type === 'open' && typeof e.data.url === 'string') { const u = new URL(e.data.url, location.href); if (u.origin === location.origin) location.href = u.href; } });
  }
  setInterval(() => { if (!document.hidden) { pollMine(); adminPoll(); } }, REAL ? 30000 : 15000);
- if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitBrand);
+ if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { fitBrand(); refitKV(); });
 };
 init();
 </script>
