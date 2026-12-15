@@ -668,10 +668,15 @@ html.wel-on,html.wel-on body{overflow:hidden}
 .wel-face::after{content:"";position:absolute;inset:auto 0 0 0;height:34%;background:linear-gradient(to bottom,rgba(252,233,240,0),rgba(250,222,233,.85) 40%,#f7d3e1);pointer-events:none}
 @media (min-aspect-ratio:3/4){
  .wel-face{background-size:auto 100%}
- .wel-face::before{content:"";position:absolute;inset:-40px;background:inherit;background-size:cover;filter:blur(28px) saturate(1.1);opacity:.9;z-index:-1}
- .wel-face{isolation:isolate;background-color:transparent}
+ .wel-face::before{content:"";position:absolute;top:0;bottom:0;left:calc(50% - 33.4vh);width:66.8vh;background:linear-gradient(to right,#f7d3e1,rgba(247,211,225,0) 4%,rgba(247,211,225,0) 96%,#f7d3e1);pointer-events:none}
 }
 .wel-dock{position:absolute;left:0;right:0;bottom:calc(28px + env(safe-area-inset-bottom));z-index:2;display:flex;flex-direction:column;align-items:center;gap:12px;padding:0 22px}
+/* صورة الترحيب (2:3) تطلع كاملة بعرض الشاشة بالموبايلات الطويلة، وتذوب بالوردي جوّاها */
+@media (max-aspect-ratio:2/3){
+ .wel-face{background-size:100% auto}
+ .wel-face::after{inset:0;height:auto;background:linear-gradient(to bottom,rgba(247,211,225,0) 100vw,rgba(247,211,225,.75) 125vw,#f7d3e1 146vw)}
+ .wel .wel-dock{bottom:calc(max(28px,(100% - 150vw)/2) + env(safe-area-inset-bottom))}
+}
 .wel-float{position:relative;width:min(100%,340px);animation:welFloat 3.4s ease-in-out infinite}
 @keyframes welFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
 .wel .enter{position:relative;width:100%;height:112px;border:0;border-radius:30px;color:#fff;display:flex;align-items:center;justify-content:center;gap:14px;overflow:hidden;cursor:pointer;-webkit-tap-highlight-color:transparent;padding:0;
