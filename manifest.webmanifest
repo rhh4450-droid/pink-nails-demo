@@ -16,7 +16,6 @@
  ],
  "shortcuts": [
   {"name": "احجزي موعدج", "url": "./#book"},
-  {"name": "مواعيدي", "url": "./#mine"},
-  {"name": "لوحة الفنّانة", "url": "./?tab=bookings#admin"}
+  {"name": "مواعيدي", "url": "./#mine"}
  ]
 }

@@ -1,5 +1,5 @@
 // عامل الخدمة لـ Pink Nails: يخلي الصفحة تفتح بدون نت، ويستقبل الإشعارات
-const VERSION = 'pn-v15';
+const VERSION = 'pn-v16';
 const CORE = ['./', './index.html', './welcome-sm.webp', './welcome.webp', './hand-short.webp', './hand-red.webp', './try-des-flower.webp', './try-long-almond.webp', './mask-long-almond.png', './btn-book.webp', './btn-hand.webp', './btn-eye.webp', './nav-home.webp', './nav-nails.webp', './nav-lashes.webp', './nav-book.webp', './nav-mine.webp', './lash-classic.webp', './lash-cat-icon.webp', './lash-weekly-icon.webp', './lash-classic-icon.webp', './lash-hybrid-icon.webp', './lash-volume-icon.webp', './manifest.webmanifest', './icon-192.png?v=2', './icon-512.png?v=2', './icon-maskable-512.png?v=2', './apple-touch-icon.png?v=2'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(VERSION).then(c => c.addAll(CORE).catch(() => {})).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== VERSION).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
