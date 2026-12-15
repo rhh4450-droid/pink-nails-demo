@@ -710,7 +710,7 @@ html.wel-on,html.wel-on body{overflow:hidden}
 .bnav .mus::before{content:"";position:absolute;top:2px;bottom:2px;right:-7px;width:1px;background:rgba(255,214,150,.45)}
 .top .mus{width:34px;height:34px;border-color:rgba(255,255,255,.55)}
 /* ===== الطلب 26: الإيد تبقى ظاهرة وقت الاختيار ===== */
-#tryDesNote{position:absolute;left:7px;right:7px;bottom:7px;z-index:3;margin:0;padding:5px 10px 6px;border-radius:0 0 24px 24px;background:linear-gradient(to top,rgba(40,4,20,.74),rgba(40,4,20,.5));color:#fff;font-size:clamp(10.5px,2.9vw,12.5px);line-height:1.35;font-weight:600;text-align:center;pointer-events:none}
+#tryDesNote{position:static;margin:4px 0 0;padding:0 4px;color:var(--muted);font-size:11px;line-height:20px;padding-bottom:2px;font-weight:600;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none}
 #tryReset{position:absolute;top:13px;inset-inline-start:13px;z-index:3;margin:0;padding:4px 10px;font-size:12px;min-height:32px;background:rgba(255,252,250,.94)}
 #tryReset svg{width:14px;height:14px}
 @media (max-width:899px){
@@ -719,6 +719,10 @@ html.wel-on,html.wel-on body{overflow:hidden}
  .try .stage-col.stuck{box-shadow:0 12px 18px -10px rgba(105,14,59,.38)}
  .try .stage-col.stuck::before{opacity:1}
  .try .stage-card{--ar:1.5;width:min(100%,calc((45vh - 28px) * var(--ar) + 14px));width:min(100%,calc((45svh - 28px) * var(--ar) + 14px));margin:0 auto}
+ /* الطلب 28: الصورة أكبر شوية، وسطر التصميم تحتها محسوب ضمن 45% */
+ [data-view=try] .try .stage-col{padding-left:6px;padding-right:6px}
+ [data-view=try] .try .stage-card{padding:5px;width:min(100%,calc((45vh - 46px) * var(--ar) + 10px));width:min(100%,calc((45svh - 46px) * var(--ar) + 10px))}
+ [data-view=try] #tryReset{top:11px;inset-inline-start:11px}
  [data-view=lashes] .try .stage-card{--ar:1.4}
  .try{gap:10px}
  .try .panel{padding:12px}
@@ -738,6 +742,41 @@ html.wel-on,html.wel-on body{overflow:hidden}
  #optColor .bottle{flex:0 0 50px;scroll-snap-align:start}
  #optDesign .dcard{flex:0 0 62px;scroll-snap-align:start}
 }
+/* ===== الطلب 30: زر «شاركي التطبيق» ونافذته ===== */
+.share3d{flex-direction:row;justify-content:center;gap:10px;width:100%;margin:12px 0 0;padding:12px 14px;font:inherit;cursor:pointer;border-radius:999px}
+.share3d svg{width:22px;height:22px;flex:none;color:var(--berry)}
+.share3d b{font-size:15.5px}
+@media(min-width:760px){.share3d{max-width:720px;margin-inline:auto;display:flex}}
+.shm>div{position:relative;width:min(360px,100%);max-height:calc(100% - 8px);overflow-y:auto;overflow-x:hidden;text-align:center;padding:18px 16px 16px}
+.shm h3{margin:0 34px 10px}
+.shm .shqr{width:min(240px,66vw,calc(100svh - 300px));margin:0 auto;padding:6px;border-radius:18px;background:#fff;box-shadow:0 0 0 1.5px var(--edge),0 8px 20px rgba(142,21,80,.15)}
+.shm .shqr canvas{display:block;width:100%;height:auto}
+.shm .shtx{margin:10px 0 12px;font-size:14px;font-weight:700;color:var(--ink)}
+.shm .shbtns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.shm .shbtns .btn{justify-content:center;min-height:44px}
+.shm .shbtns #shShare{grid-column:1/-1}
+.shm .shbtns svg{width:18px;height:18px}
+
+/* ===== الطلب 31: أزرار لوحة الفنّانة بالأيقونات ===== */
+.atabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px 7px;overflow:visible;padding:8px 2px 12px;margin-bottom:6px}
+@media(max-width:339px){.atabs{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:700px){.atabs{grid-template-columns:repeat(7,minmax(0,1fr))}}
+.atab,.aout{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:4px;min-width:0;padding:8px 3px 9px;border-radius:18px;font-weight:800;font-size:12.5px;line-height:1.25;color:#4a0f2a;text-align:center;background:linear-gradient(180deg,#fffcfa 0%,var(--cream) 45%,var(--cream2) 100%);border:1.5px solid var(--edge);box-shadow:inset 0 1px 0 #fff,inset 0 -3px 7px rgba(200,95,130,.10),0 3px 0 rgba(222,170,186,.85),0 7px 14px rgba(142,21,80,.13);transition:transform .16s ease,box-shadow .16s ease,background .25s,border-color .25s;-webkit-tap-highlight-color:transparent;cursor:pointer}
+.atab:active,.aout:active{transform:translateY(3px);box-shadow:inset 0 1px 0 #fff,inset 0 2px 6px rgba(160,60,95,.14),0 0 0 rgba(0,0,0,0),0 3px 8px rgba(142,21,80,.12)}
+.atab img,.aout img{width:40px;height:40px;object-fit:contain;pointer-events:none;filter:drop-shadow(0 2px 2px rgba(142,21,80,.18))}
+.atab .nm{display:block;max-width:100%;overflow-wrap:normal;word-break:keep-all;hyphens:none}
+.atab[aria-selected=true]{background:linear-gradient(180deg,#fff 0%,#fff4f7 55%,#fde3ec 100%);border:2px solid var(--berry);color:var(--berry);box-shadow:inset 0 1px 0 #fff,0 0 0 3px rgba(233,185,85,.45),0 3px 0 #e2b866,0 8px 16px rgba(142,21,80,.18)}
+.atab[aria-selected=true]::after{content:"✓";position:absolute;top:-7px;right:-6px;width:20px;height:20px;border-radius:50%;background:var(--berry);color:#fff;font-size:12px;line-height:20px;font-weight:900;box-shadow:0 0 0 2px #f6dc93,0 2px 5px rgba(0,0,0,.2)}
+.atab .badge{top:-7px;left:-6px;z-index:1}
+.aout{display:inline-flex;flex-direction:row;gap:8px;padding:6px 16px 6px 12px;font-size:15px;vertical-align:middle;margin-inline-end:6px}
+.aout img{width:32px;height:32px}
+/* الطلب 33: رسالة خطأ الحجز تبقى تحت الزر */
+.bookerr{margin:10px 0 0;padding:10px 12px;border-radius:14px;background:#fff1f4;border:1px solid #f3c1cf;text-align:center;line-height:1.6}
+.bookerr p{margin:0 0 8px}.bookerr p:last-child{margin:0}
+.bookerr .btn{display:inline-flex}
+.owner-link{margin:14px 0 6px;text-align:start}
+/* الطلب 34: آخر الفوتر يبين كامل فوك الشريط السفلي الثابت بكل الصفحات */
+@media(max-width:899px){footer{padding-bottom:calc(var(--bnavh,84px) + 8px + env(safe-area-inset-bottom) + 16px)}}
 </style>
 </head>
 <body>
@@ -826,6 +865,7 @@ html.wel-on,html.wel-on body{overflow:hidden}
    <a class="tile3d" href="#try"><span class="pic"><img src="btn-hand.webp" alt="" width="240" height="240" decoding="async"></span><b>جرّبي على إيدج</b></a>
    <a class="tile3d" href="#lashes"><span class="pic"><img src="btn-eye.webp" alt="" width="240" height="240" decoding="async"></span><b>جرّبي الرموش</b></a>
   </div>
+  <button class="tile3d share3d" type="button" id="shareOpen"><svg aria-hidden="true"><use href="#i-share"/></svg><b>شاركي التطبيق ويا صديقاتج</b></button>
  </div>
  <div class="wrap sec reveal" id="services">
   <h2 class="h2">خدماتنا</h2>
@@ -939,6 +979,7 @@ html.wel-on,html.wel-on body{overflow:hidden}
     <div class="ask" id="askNotify" hidden><span style="display:flex;gap:8px;align-items:center"><svg><use href="#i-bell"/></svg><span id="askNotifyT">تسمحين بالإشعارات؟ حتى يوصلج تأكيد الموعد</span></span><button class="btn btn-g btn-x" type="button" id="askNotifyB">اسمحي</button></div>
     <p class="cash strip"><img class="cic" src="ico-cash.webp" alt="" width="96" height="96" decoding="async"><span><b>الدفع:</b> كاش عند الموعد</span></p>
     <button class="btn btn-p shiny wide" type="submit" id="bookBtn"><img class="bi" src="btn-book.webp" alt="" width="40" height="40">ثبّتي الحجز</button>
+    <div class="err bookerr" id="eBook" role="alert" hidden></div>
     <p class="privacy">اسمج ورقمج يوصلن للفنّانة بس، حتى تأكد موعدج.</p>
    </div>
    <div class="done" id="bookDone" hidden>
@@ -993,7 +1034,7 @@ html.wel-on,html.wel-on body{overflow:hidden}
    <div class="atabs" role="tablist" id="atabs"></div>
    <div id="aPane"></div>
    <div class="savebar" id="saveBar" hidden><span class="msg" id="saveMsg" role="status"></span><span style="display:flex;gap:8px"><button class="btn btn-q btn-x" type="button" id="aReset">رجوع للأصل</button><button class="btn btn-p btn-s" type="button" id="aSave">حفظ</button></span></div>
-   <p class="note"><button class="btn btn-q btn-x" type="button" id="aOut">خروج</button> <a href="#home">رجوع للصفحة</a></p>
+   <p class="note"><button class="aout" type="button" id="aOut"><img src="ico-a-logout.webp" alt="" width="32" height="32"><span>خروج</span></button> <a href="#home">رجوع للصفحة</a></p>
   </div>
  </div>
 </section>
@@ -1001,9 +1042,8 @@ html.wel-on,html.wel-on body{overflow:hidden}
 <footer>
  <div class="wrap">
   <span class="fb">Pink Nails</span>
-  <p style="margin:6px 0 2px">فنّانة أظافر ورموش · <span data-area>بغداد الزعفرانية</span> · الدفع كاش</p>
-  <p style="margin:0 0 10px">نموذج تجريبي. الصور مرسومة بالتطبيق أو مولّدة بالذكاء الاصطناعي.</p>
-  <p style="margin:0;display:flex;gap:14px;justify-content:center;flex-wrap:wrap"><button class="btn btn-q btn-x" type="button" id="installFoot" hidden><svg><use href="#i-app"/></svg>ثبّتي التطبيق</button><a class="faint" href="#admin">دخول الفنّانة</a></p>
+  <p style="margin:6px 0 10px">فنّانة أظافر ورموش · <span data-area>بغداد الزعفرانية</span> · الدفع كاش</p>
+  <p style="margin:0;display:flex;gap:14px;justify-content:center;flex-wrap:wrap"><button class="btn btn-q btn-x" type="button" id="installFoot" hidden><svg><use href="#i-app"/></svg>ثبّتي التطبيق</button><a class="btn btn-q btn-x" href="#admin" id="ownerFoot" hidden>لوحة الفنّانة</a></p>
  </div>
 </footer>
 <nav class="bnav" aria-label="التنقل"><span class="ind" aria-hidden="true"></span>
@@ -1018,6 +1058,13 @@ html.wel-on,html.wel-on body{overflow:hidden}
  <p id="imTxt">يصير عندج أيقونة على الشاشة، وتحجزين بضغطة.</p>
  <ol id="imIos" hidden><li>اضغطي زر المشاركة <svg style="display:inline;width:18px;height:18px;vertical-align:-3px"><use href="#i-share"/></svg> تحت بالمتصفح.</li><li>اختاري «إضافة إلى الشاشة الرئيسية».</li><li>اضغطي «إضافة».</li></ol>
  <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:12px"><button class="btn btn-q btn-s" type="button" id="imClose">بعدين</button><button class="btn btn-p btn-s" type="button" id="imGo">ثبّتي</button></div>
+</div></div>
+<div class="modal shm" id="shareModal" hidden role="dialog" aria-modal="true" aria-labelledby="shT"><div>
+ <button class="xbtn" type="button" id="shClose" aria-label="سد">✕</button>
+ <h3 id="shT">شاركي Pink Nails</h3>
+ <div class="shqr" id="shQr"></div>
+ <p class="shtx">امسحي الباركود أو دزي الرابط لصديقتج</p>
+ <div class="shbtns"><button class="btn btn-p btn-s" type="button" id="shShare"><svg aria-hidden="true"><use href="#i-share"/></svg><span>مشاركة</span></button><button class="btn btn-o btn-s" type="button" id="shWa"><svg aria-hidden="true"><use href="#i-wa"/></svg>واتساب</button><button class="btn btn-q btn-s" type="button" id="shPng"><svg aria-hidden="true"><use href="#i-dl"/></svg>تنزيل الباركود</button></div>
 </div></div>
 <div class="modal sheet" id="svcModal" hidden role="dialog" aria-modal="true" aria-labelledby="svcMT"><div>
  <h3 id="svcMT">اختاري الخدمة</h3>
@@ -1411,11 +1458,12 @@ const handSVG = (d, p, opt = {}) => `<svg xmlns="http://www.w3.org/2000/svg" vie
 const LASH_FILE = {corner: 'cat', weekly: 'weekly', classic: 'classic', hybrid: 'hybrid', volume: 'volume'};
 const lashImg = l => `lash-${LASH_FILE[l && l.type] || 'classic'}${l && l.len === 'short' ? '-short' : l && l.len === 'long' ? '-long' : ''}.webp`;
 const lashIconImg = t => `lash-${LASH_FILE[t] || 'classic'}-icon.webp`;
-const EYE_VB = {stage: '120 110 960 686', crop: '260 70 730 730'};
+const EYE_VB = {stage: '95 110 960 686', crop: '180 10 790 790'}; // الطلب 29: العين الجديدة أعرض
 const eyeSVG = (l, p, opt = {}) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${EYE_VB[opt.crop ? 'crop' : 'stage']}" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${l ? 'عين وياها ' + describeLashes(l) : 'عين'}"><image class="ly on" href="${lashImg(l)}" width="1200" height="800"/></svg>`;
 // RENDER-END
 // ===== الإعدادات العامة =====
 const REAL = !!(CLINIC_BACKEND.url && CLINIC_BACKEND.anonKey);
+const ADM_IDLE = 7 * 864e5; // الطلب 33: قفل اللوحة بعد 7 أيام بدون فتح
 const DEMO_CODE = '2026';
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
@@ -1545,7 +1593,13 @@ const DB = {
   if (error) throw error;
  },
  async addBooking(b) {
-  if (!REAL) { const all = LS.get('pn-bookings', []); all.push(b); if (!LS.set('pn-bookings', all)) throw new Error('full'); return; }
+  if (!REAL) {
+   const all = LS.get('pn-bookings', []);
+   // الطلب 33: نفس حد القاعدة (3 حجوزات لنفس الرقم بـ 24 ساعة) حتى نكدر نجرب التحذير
+   const since = Date.now() - 864e5;
+   if (all.filter(x => x.phone === b.phone && Date.parse(x.created_at) > since).length >= 3) throw Object.assign(new Error('too_many_bookings'), {hint: 'phone'});
+   all.push(b); if (!LS.set('pn-bookings', all)) throw new Error('full'); return;
+  }
   const c = await loadSb(), {error} = await c.rpc('pn_book', {p: b});
   if (error) throw error;
  },
@@ -1572,15 +1626,24 @@ const DB = {
   const c = await loadSb(), {error} = await c.from('pn_bookings').update(fields).eq('id', id);
   if (error) throw error;
  },
+ // الطلب 33: الدخول لحساب الفنّانة بس (pn_is_owner)، وينقفل إذا اللوحة ما انفتحت 7 أيام
  async login(code, email, pass) {
-  if (!REAL) { if (code !== DEMO_CODE) return false; sessionStorage.setItem('pn-admin', '1'); return true; }
+  if (!REAL) { if (code !== DEMO_CODE) return false; sessionStorage.setItem('pn-admin', '1'); LS.set('pn-adm-seen', Date.now()); return true; }
   const c = await loadSb(), {error} = await c.auth.signInWithPassword({email, password: pass});
-  return !error;
+  if (error) return false;
+  if (!(await this.ownerCheck(c))) { await c.auth.signOut().catch(() => {}); return 'notowner'; }
+  LS.set('pn-adm-seen', Date.now());
+  return true;
  },
+ async ownerCheck(c) { const {data, error} = await c.rpc('pn_is_owner'); return !error && data === true; },
  async isAdmin() {
-  if (!REAL) return sessionStorage.getItem('pn-admin') === '1';
+  const stale = () => { const t = +LS.get('pn-adm-seen', 0); return !t || Date.now() - t > ADM_IDLE; };
+  if (!REAL) { if (sessionStorage.getItem('pn-admin') !== '1') return false; if (stale()) { sessionStorage.removeItem('pn-admin'); return false; } return true; }
   const c = await loadSb(), {data} = await c.auth.getSession();
-  return !!(data && data.session);
+  if (!(data && data.session)) return false;
+  if (stale()) { await c.auth.signOut().catch(() => {}); return false; }
+  if (!(await this.ownerCheck(c))) { await c.auth.signOut().catch(() => {}); DB.denied = true; return false; }
+  return true;
  },
  async logout() { if (!REAL) { sessionStorage.removeItem('pn-admin'); return; } const c = await loadSb(); await c.auth.signOut(); },
  async upload(blob, name) { // صور «من شغلي»
@@ -1731,13 +1794,113 @@ const tintPix = (p, colorId) => {
  }
  return new ImageData(o, p.w, p.h);
 };
-const tintedCanvas = async (src, msrc, colorId, w) => {
- const k = src + '|' + colorId + '@' + w;
- let data = TINT.get(k);
+// الطلب 32: التصميم ينرسم فوك صورة الشكل والطول المصبوغة، حتى ما ينمسح لمن تتغيّر الاختيارات
+// كل بكسل بالقناع ينحسب لأقرب ظفر: t = البعد من الجلدة باتجاه الطرف، u = البعد عن نص الظفر
+const nailMap = p => {
+ if (p.nm) return p.nm;
+ const s = p.w / 1200, n = p.w * p.h, idx = new Int8Array(n).fill(-1), T = new Float32Array(n), U = new Float32Array(n);
+ const ax = NAILS.map(N => { const dx = N.T[0] - N.B[0], dy = N.T[1] - N.B[1], L = Math.hypot(dx, dy) || 1; return {bx: N.B[0] * s, by: N.B[1] * s, ax: dx / L, ay: dy / L}; });
+ const tmax = NAILS.map(() => 1), hw = NAILS.map(() => 1);
+ for (let i = 0; i < n; i++) {
+  if (p.m[i] < 60) continue;
+  const x = i % p.w + .5, y = (i / p.w | 0) + .5;
+  let best = -1, bu = 1e9, bt = 0;
+  for (let k = 0; k < ax.length; k++) {
+   const a = ax[k], rx = x - a.bx, ry = y - a.by, t = rx * a.ax + ry * a.ay, u = rx * a.ay - ry * a.ax;
+   if (t < -45 * s || t > 430 * s) continue;
+   if (Math.abs(u) < Math.abs(bu)) { bu = u; best = k; bt = t; }
+  }
+  if (best < 0) continue;
+  idx[i] = best; T[i] = bt; U[i] = bu;
+  if (bt > tmax[best]) tmax[best] = bt;
+  if (Math.abs(bu) > hw[best]) hw[best] = Math.abs(bu);
+ }
+ return (p.nm = {idx, T, U, tmax, hw, s});
+};
+const sstep = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+const mixC = (a, b, k) => [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k, a[2] + (b[2] - a[2]) * k];
+const rgb01 = h => hx(h).map(v => v / 255);
+const gradAt = (stops, q) => { for (let i = 1; i < stops.length; i++) if (q <= stops[i][0]) { const [q0, c0] = stops[i - 1], [q1, c1] = stops[i]; return mixC(c0, c1, (q - q0) / ((q1 - q0) || 1)); } return stops[stops.length - 1][1]; };
+// نفس معادلة tintPix بس اللون يتغيّر حسب مكان البكسل بالظفر (فرنش، أومبري، كروم، عين القطة)
+const designPix = (p, colorId, des) => {
+ const col = colorOf(colorId), nat = col.id === 'natural', c = des === 'french' && col.id === 'white' ? '#f2cfc4' : col.c;
+ const C = rgb01(c), nm = nailMap(p), s = nm.s;
+ const tip = rgb01(col.id === 'white' ? '#ffffff' : '#fbfaf7');
+ const omFrom = rgb01(col.id === 'nude' || col.id === 'white' ? '#fdeee8' : '#f5d9cd');
+ const chS = [[0, rgb01(dk(c, .35))], [.28, rgb01(lt(c, .5))], [.42, [1, 1, 1]], [.56, rgb01(lt(c, .28))], [.78, C], [1, rgb01(dk(c, .32))]];
+ const ceB = rgb01(dk(c, .5)), ceL = rgb01(lt(c, .65));
+ const src = p.base.data, o = new Uint8ClampedArray(src), m = p.m, ref = p.ref || 0.8;
+ for (let i = 0, j = 0; i < m.length; i++, j += 4) {
+  const mv = m[i]; if (!mv) continue;
+  let K = C, keepNat = nat;
+  const k = nm.idx[i];
+  if (k >= 0) {
+   const tm = nm.tmax[k], f = Math.max(0, nm.T[i]) / tm, v = Math.min(1, Math.abs(nm.U[i]) / nm.hw[k]);
+   if (des === 'french') {
+    const D = Math.max(0.36 * tm, 26 * s), line = tm - D * (0.62 + 0.38 * v * v), e = sstep(line - 2.2 * s, line + 2.2 * s, nm.T[i]);
+    if (e > 0) { K = mixC(C, tip, e); if (nat) keepNat = e < 1; }
+   } else if (des === 'ombre') K = mixC(omFrom, C, sstep(.18, 1, f));
+   else if (des === 'chrome') K = gradAt(chS, Math.min(1, Math.max(0, (nm.U[i] / nm.hw[k] + 1) / 2 * .8 + (1 - f) * .2)));
+   else if (des === 'cateye') { const q = nm.U[i] / nm.hw[k] + (f - .5) * .7; K = mixC(ceB, ceL, .92 * Math.exp(-(q * q) / .045)); }
+  }
+  const a = mv / 255, r = src[j] / 255, g = src[j + 1] / 255, b = src[j + 2] / 255;
+  const lum = 0.299 * r + 0.587 * g + 0.114 * b, sh = Math.min(lum / ref, 1);
+  let sp = (lum - 0.88) / 0.10; sp = sp <= 0 ? 0 : sp >= 1 ? 1 : Math.pow(sp, 1.5);
+  const k1 = sh * (1 - 0.85 * sp), k2 = 0.85 * sp;
+  let R = K[0] * k1 + k2 * Math.max(r, K[0]), G = K[1] * k1 + k2 * Math.max(g, K[1]), B = K[2] * k1 + k2 * Math.max(b, K[2]);
+  if (keepNat) { R = r * 0.45 + R * 0.55; G = g * 0.45 + G * 0.55; B = b * 0.45 + B * 0.55; }
+  o[j] = (r + (R - r) * a) * 255; o[j + 1] = (g + (G - g) * a) * 255; o[j + 2] = (b + (B - b) * a) * 255;
+ }
+ return new ImageData(o, p.w, p.h);
+};
+// رسم الورد والأحجار فوك الأظافر (البنصر والوسطى مثل الرسم القديم)، مقصوص على القناع
+const decoCanvas = (p, d) => {
+ const col = colorOf(d.color), nm = nailMap(p), s = nm.s;
+ const o = document.createElement('canvas'); o.width = p.w; o.height = p.h;
+ const x = o.getContext('2d'); if (!x) return null;
+ const light = ['white', 'nude', 'pink', 'gold', 'sky', 'natural'].includes(col.id), pf = light ? '#e5578f' : '#fffafc', ps = light ? '#b81f5e' : '#f3b6cb';
+ [1, 2].forEach(i => {
+  const N = NAILS[i], W = nm.hw[i] * 2 / s, tm = nm.tmax[i] / s;
+  x.save(); x.scale(s, s); x.translate(N.B[0], N.B[1]); x.rotate(N.ang * Math.PI / 180);
+  if (d.design === 'flower' && i === 1) {
+   const r = W * 0.27, cy = -Math.min(tm * .52, tm - r * 1.5);
+   x.translate(0, cy); x.fillStyle = pf; x.strokeStyle = ps; x.lineWidth = 1.1;
+   for (let q = 0; q < 5; q++) { x.save(); x.rotate(q * 72 * Math.PI / 180); x.beginPath(); x.ellipse(0, -r * .78, r * .52, r * .78, 0, 0, Math.PI * 2); x.fill(); x.stroke(); x.restore(); }
+   x.fillStyle = '#e6b84f'; x.beginPath(); x.arc(0, 0, r * .34, 0, Math.PI * 2); x.fill();
+   x.strokeStyle = '#3f8a55'; x.lineWidth = 2; x.beginPath(); x.moveTo(r * .6, r * .9); x.quadraticCurveTo(r * 1.5, r * 1.2, r * 1.7, r * 2.3); x.stroke();
+   x.fillStyle = pf; x.beginPath(); x.arc(-r * 1.1, -r * 1.7, r * .2, 0, Math.PI * 2); x.fill();
+  } else if (d.design === 'flower' && i === 2) {
+   x.fillStyle = pf; x.globalAlpha = .9;
+   [[.18, .62, .045], [-.12, .4, .035]].forEach(([a, b, rr]) => { x.beginPath(); x.arc(a * W, -tm * b, rr * W, 0, Math.PI * 2); x.fill(); });
+   x.globalAlpha = 1;
+  }
+  if (d.stones) {
+   const y = -(0.24 * W + 10);
+   [[-.2, .065], [0, .085], [.2, .065]].forEach(([a, rr]) => {
+    const cx = a * W, cy = y + Math.abs(a) * 6, R = rr * W, g = x.createRadialGradient(cx - R * .3, cy - R * .3, 0, cx, cy, R * 1.1);
+    g.addColorStop(0, '#fff'); g.addColorStop(.45, '#eaf0fb'); g.addColorStop(1, '#8f9fc2');
+    x.fillStyle = g; x.strokeStyle = '#fff'; x.lineWidth = .6; x.beginPath(); x.arc(cx, cy, R, 0, Math.PI * 2); x.fill(); x.stroke();
+   });
+  }
+  x.restore();
+ });
+ const id = x.getImageData(0, 0, p.w, p.h), dd = id.data;
+ for (let i = 0, j = 3; i < p.m.length; i++, j += 4) dd[j] = dd[j] * p.m[i] / 255;
+ x.putImageData(id, 0, 0);
+ return o;
+};
+const desKey = d => d ? (d.design && d.design !== 'solid' ? d.design : '') + (d.stones ? '+st' : '') : '';
+const tintedCanvas = async (src, msrc, colorId, w, d) => {
+ const dk2 = desKey(d), k = src + '|' + colorId + '|' + dk2 + '@' + w;
+ let data = TINT.get(k), p = null;
  if (data) lruSet(TINT, k, data, 12);
- else data = lruSet(TINT, k, tintPix(await pixOf(src, msrc, w), colorId), 12);
+ else {
+  p = await pixOf(src, msrc, w);
+  data = lruSet(TINT, k, dk2 && d.design && d.design !== 'solid' && d.design !== 'flower' ? designPix(p, colorId, d.design) : tintPix(p, colorId), 12);
+ }
  const c = document.createElement('canvas'); c.width = data.width; c.height = data.height;
- c.getContext('2d').putImageData(data, 0, 0);
+ const x = c.getContext('2d'); x.putImageData(data, 0, 0);
+ if (d && (d.design === 'flower' || d.stones)) { if (!p) p = await pixOf(src, msrc, w); const o = decoCanvas(p, d); if (o) x.drawImage(o, 0, 0); }
  return c;
 };
 const plainImg = async src => { const im = new Image(); im.alt = ''; im.width = 1200; im.height = 800; im.src = src; try { await im.decode(); } catch (e) { await loadPic(src); } return im; };
@@ -1748,13 +1911,13 @@ const realHand = async (el, d) => {
  let box = el.querySelector('.rh');
  if (!box) { el.innerHTML = '<div class="rh"></div>'; box = el.firstElementChild; }
  el.setAttribute('role', 'img'); el.setAttribute('aria-label', 'إيد بتصميم ' + describeNails(d));
- const ds = desImg(d), w = Math.min(1200, Math.round((el.clientWidth || 360) * Math.min(2, window.devicePixelRatio || 1))) || 720;
- const key = ds || tryImg(d) + '|' + d.color;
+ const ds = d.view === 'paint' ? '' : desImg(d), w = Math.min(1200, Math.round((el.clientWidth || 360) * Math.min(2, window.devicePixelRatio || 1))) || 720;
+ const key = ds || tryImg(d) + '|' + d.color + '|' + desKey(d);
  // حمّل مسبقاً صور الشكل الحالي بالأطوال الثلاثة وأقنعتها
  LENS.forEach(([l]) => { const x = Object.assign({}, d, {len: l}); loadPic(tryImg(x)).catch(() => {}); loadPic(tryMask(x)).catch(() => {}); });
  if (box.dataset.k === key) return;
  let node = null;
- try { node = ds ? await plainImg(ds) : await tintedCanvas(tryImg(d), tryMask(d), d.color, w); }
+ try { node = ds ? await plainImg(ds) : await tintedCanvas(tryImg(d), tryMask(d), d.color, w, d); }
  catch (e) { try { node = await plainImg(ds || tryImg(d)); } catch (e2) { node = null; } }
  if (tok !== rhTok || !node) return;
  box.dataset.k = key;
@@ -1783,7 +1946,8 @@ if (typeof MutationObserver !== 'undefined' && typeof document !== 'undefined' &
 
 // ===== جرّبي على إيدج =====
 // أول ما تنفتح: صورة التصميم الأحمر (لوز طويل كرزي ويا ورد)، وأي تغيير يبدّلها للرسم
-const TRY0 = {k: 'nails', shape: 'almond', len: 'long', color: 'cherry', design: 'flower', stones: false, ext: 'n_acrylic'};
+// الطلب 28: view = 'des' يعرض صورة التصميم الثابتة، و'paint' يرسم الشكل والطول واللون المختارة
+const TRY0 = {k: 'nails', shape: 'almond', len: 'long', color: 'cherry', design: 'flower', stones: false, ext: 'n_acrylic', view: 'des'};
 const TRY = Object.assign({orig: true}, TRY0);
 const resetTry = () => { Object.assign(TRY, TRY0, {orig: true}); };
 const tryIds = () => {
@@ -1822,7 +1986,9 @@ const renderTry = animate => {
  $('#tryDur').textContent = fmtDur(t.dur); $('#tryTot').textContent = money(t.price);
  fitKV($('#tryDur').closest('.bar'));
  realHand($('#tryHand'), TRY).catch(() => {});
- $('#tryDesNote').hidden = !desImg(TRY);
+ const dn = $('#tryDesNote'), hasDes = !!desImg(TRY);
+ dn.hidden = !hasDes;
+ if (hasDes) dn.textContent = TRY.view === 'paint' ? 'التصميم ينرسم بالشكل واللون اللي اخترتيه' : 'صورة التصميم الحقيقية';
  $('#tryReset').hidden = TRY.orig;
  // لمعة خفيفة على الاختيارات أول مرة بس
  if (!LS.get('pn-try-hint', false)) { LS.set('pn-try-hint', true); const p = $('#tryPanel'); p.classList.add('hint-pulse'); setTimeout(() => p.classList.remove('hint-pulse'), 2800); }
@@ -1961,11 +2127,12 @@ const submitBooking = async e => {
  err('#ePhone', phone ? '' : 'اكتبي رقم موبايل عراقي، مثل 07712345678.', '#fPhone');
  if (bad) { bad.scrollIntoView({behavior: REDUCE ? 'auto' : 'smooth', block: 'center'}); bad.classList.add('bad'); return; }
  btn.disabled = true; const lbl = btnLabel(btn); if (lbl) lbl.textContent = 'لحظة...';
+ bookErr('');
  const pre = REAL && ST.wa ? window.open('about:blank', '_blank') : null;
  try {
   await loadTaken();
   const ok = (slotsFor(BK.day, t.dur, ST, BK.taken, new Date()) || []).some(x => x.t === BK.time && x.ok);
-  if (!ok) { if (pre) pre.close(); BK.time = ''; renderDays(); err('#eSlot', 'هذا الوقت انحجز أو فات، اختاري وقت ثاني.'); $('#eSlot').scrollIntoView({block: 'center'}); return; }
+  if (!ok) { if (pre) pre.close(); BK.time = ''; renderDays(); err('#eSlot', 'هذا الوقت انحجز أو فات، اختاري وقت ثاني.'); bookErr('هذا الوقت انحجز أو فات، اختاري وقت ثاني.'); $('#eSlot').scrollIntoView({block: 'center'}); return; }
   let push = null;
   if (canNotify()) { const s = await pushSubscribe(); push = s ? s.toJSON() : (REAL ? null : {demo: true}); }
   const b = {id: uid(), token: uid(), created_at: new Date().toISOString(), name, phone, note,
@@ -1993,9 +2160,30 @@ const submitBooking = async e => {
   $('#bookDone').scrollIntoView({behavior: REDUCE ? 'auto' : 'smooth', block: 'center'});
   petals(); burst(innerWidth / 2, innerHeight / 2, 22);
  } catch (x) {
-  if (pre) pre.close();
-  toast(x && x.message === 'full' ? 'الذاكرة مليانة على هذا الجهاز، ما انحفظ الحجز.' : 'ما انحفظ الحجز، تأكدي من النت وحاولي مرة ثانية.');
+  if (pre) { try { pre.close(); } catch (e) {} }
+  const r = bookErrOf(x);
+  bookErr(r.t, r.wa);
+  if (r.slot) { BK.time = ''; await loadTaken().catch(() => {}); renderDays(); }
  } finally { btn.disabled = false; if (lbl) lbl.textContent = 'ثبّتي الحجز'; }
+};
+
+// الطلب 33: رسالة الخطأ تبقى تحت زر الحجز، لكل حالة من pn_book رسالتها
+const bookErrOf = x => {
+ const m = String((x && (x.message || x.code)) || ''), h = String((x && (x.hint || x.details)) || ''), has = k => m.includes(k);
+ if (m === 'full') return {t: 'الذاكرة مليانة على هذا الجهاز، ما انحفظ الحجز.'};
+ if (has('too_many_bookings')) return /site/.test(h) ? {t: 'الحجوزات هواية هسه، حاولي بعد شوية.'} : {t: 'وصلتي لحد الحجوزات من هذا الرقم (3 حجوزات باليوم). إذا تحتاجين موعد ثاني راسلي الفنّانة على الواتساب.', wa: true};
+ if (has('slot_taken')) return {t: 'هذا الوقت انحجز هسه، اختاري وقت ثاني.', slot: true};
+ if (has('slot_past')) return {t: 'هذا الوقت فات، اختاري وقت ثاني.', slot: true};
+ if (has('outside_hours')) return {t: 'هذا الوقت برا الدوام.', slot: true};
+ if (has('bad_day')) return {t: 'اختاري يوم خلال الشهرين الجاية.', slot: true};
+ return {t: 'ما انحفظ الحجز، تأكدي من النت وحاولي مرة ثانية.'};
+};
+const bookErr = (t, wa) => {
+ const box = $('#eBook'); if (!box) return;
+ box.hidden = !t;
+ const w = wa && ST.wa ? waLink(ST.wa, 'هلا، أريد أحجز موعد ثاني.') : '';
+ box.innerHTML = t ? `<p>${esc(t)}</p>${w ? `<a class="btn btn-wa btn-s" target="_blank" rel="noopener" href="${esc(w)}">${icon('i-wa')}راسلي الفنّانة</a>` : ''}` : '';
+ if (t) box.scrollIntoView({behavior: REDUCE ? 'auto' : 'smooth', block: 'center'});
 };
 
 // ===== مواعيدي =====
@@ -2044,8 +2232,9 @@ const ATABS = [['bookings', 'الحجوزات'], ['refill', 'تذكير التع
 const AD = {tab: 'bookings', all: [], fil: 'upcoming', st: 'all', draft: null, dirty: false, seenAdmin: LS.get('pn-seen-admin', [])};
 const unseen = () => AD.all.filter(b => b.status === 'new' && !AD.seenAdmin.includes(b.id));
 const renderATabs = () => {
+ qrIcon();
  const n = unseen().length;
- $('#atabs').innerHTML = ATABS.map(([id, nm]) => `<button type="button" class="atab" role="tab" data-atab="${id}" aria-selected="${id === AD.tab}">${esc(nm)}${id === 'bookings' && n ? `<span class="badge">${n}</span>` : ''}${id === 'refill' && refillDue(AD.all, keyOf(new Date()), +ST.refillDays || 14).length ? '<span class="badge" style="background:var(--gold)">!</span>' : ''}</button>`).join('');
+ $('#atabs').innerHTML = ATABS.map(([id, nm]) => `<button type="button" class="atab" role="tab" data-atab="${id}" aria-selected="${id === AD.tab}"><img src="ico-a-${id}.webp" alt="" width="40" height="40" decoding="async"><span class="nm">${esc(nm)}</span>${id === 'bookings' && n ? `<span class="badge">${n}</span>` : ''}${id === 'refill' && refillDue(AD.all, keyOf(new Date()), +ST.refillDays || 14).length ? '<span class="badge" style="background:var(--gold)">!</span>' : ''}</button>`).join('');
 };
 const siteBase = () => (/^https:\/\//.test(ST.siteUrl || '') ? ST.siteUrl.replace(/[?#].*$/, '') : PAGE_URL);
 const msgConfirm = b => ['هلا ' + b.name + '،', 'تأكد موعدج ويا Pink Nails', 'الخدمة: ' + b.service, 'الموعد: ' + fmtDay(b.day) + '، ' + fmtTimeLong(b.time), 'المجموع: ' + money(b.total), 'الدفع كاش عند الموعد', ST.address ? 'العنوان: ' + ST.address : 'العنوان: ' + ST.area, ST.mapUrl || '', 'نتريّاج'].filter(Boolean).join('\n');
@@ -2190,11 +2379,16 @@ const renderAdminPane = () => {
  $('#saveBar').hidden = !(keepBar && AD.dirty);
  ({bookings: paneBookings, refill: paneRefill, services: paneServices, hours: paneHours, settings: paneSettings, gallery: paneGallery, qr: paneQr})[AD.tab]();
 };
+// الطلب 33: زر «لوحة الفنّانة» بآخر الصفحة يبين بس على جهاز بيه جلسة الفنّانة
+const ownerFoot = async ok => { if (ok === undefined) ok = await DB.isAdmin().catch(() => false); const f = $('#ownerFoot'); if (f) f.hidden = !ok; return ok; };
 const renderAdmin = async () => {
  const ok = await DB.isAdmin().catch(() => false);
  $('#admLogin').hidden = ok; $('#admBody').hidden = !ok;
  $('#loginDemo').hidden = REAL; $('#loginReal').hidden = !REAL; $('#admDemo').hidden = REAL;
+ ownerFoot(ok);
+ if (DB.denied) { DB.denied = false; $('#admErr').textContent = 'هذا الحساب مو حساب الفنّانة'; }
  if (!ok) return;
+ LS.set('pn-adm-seen', Date.now());
  await loadAll(); renderAdminPane();
 };
 const demoFill = () => {
@@ -2223,6 +2417,9 @@ const drawNailMark = (c, cx, cy, s) => { // ظفر صغير بنص البارك�
  c.fillStyle = gr; c.fill(); c.lineWidth = .06; c.strokeStyle = '#cfa046'; c.stroke();
  c.fillStyle = 'rgba(255,255,255,.55)'; c.fillRect(-.22, -1.7, .1, .9); c.restore();
 };
+// الطلب 31: أيقونة التطبيق بنص الباركود (تنحمّل مرة وحدة، وإذا ما انحملت يرجع الظفر)
+let QR_ICON = null, QR_ICON_P = null;
+const qrIcon = () => QR_ICON_P || (QR_ICON_P = loadImg('icon-512.png?v=2').then(i => { try { const t = document.createElement('canvas'); t.width = t.height = 8; const tc = t.getContext('2d'); tc.drawImage(i, 0, 0, 8, 8); tc.getImageData(0, 0, 1, 1); QR_ICON = i; } catch (e) { QR_ICON = null; } return QR_ICON; }).catch(() => null));
 const paintQr = (c, text, x, y, size) => {
  const m = qrMatrix(text), n = m.length, q = 3, cell = size / (n + q * 2), span = qrLogoSpan(n), s0 = (n - span) / 2;
  c.fillStyle = '#fff'; rrect(c, x, y, size, size, cell * 2); c.fill();
@@ -2231,11 +2428,34 @@ const paintQr = (c, text, x, y, size) => {
  const cx = x + size / 2, cy = y + size / 2, rr = span * cell / 2;
  c.fillStyle = '#fff'; c.beginPath(); c.arc(cx, cy, rr, 0, 7); c.fill();
  c.strokeStyle = '#cfa046'; c.lineWidth = cell * .35; c.beginPath(); c.arc(cx, cy, rr - cell * .4, 0, 7); c.stroke();
- drawNailMark(c, cx, cy, rr * .62);
+ if (QR_ICON) { const ir = rr - cell * .75; c.save(); c.beginPath(); c.arc(cx, cy, ir, 0, 7); c.clip(); c.drawImage(QR_ICON, cx - ir, cy - ir, ir * 2, ir * 2); c.restore(); }
+ else drawNailMark(c, cx, cy, rr * .62);
 };
 const fitFont = (c, text, font, max, maxW) => { let s = max; do { c.font = font.replace('#', s); s -= 2; } while (c.measureText(text).width > maxW && s > 10); return s + 2; };
 const appLink = () => siteBase() + '?app=1';
+const ownerLink = () => siteBase() + '?owner=1#admin'; // الطلب 33: رابط دخول الفنّانة الخاص
+// ===== الطلب 30: «شاركي التطبيق» للزبونات (نفس الباركود ونفس الرابط مال اللوحة) =====
+const SHARE_TXT = 'جربي Pink Nails: تجربين الأظافر والرموش على إيدج وتحجزين موعدج بسهولة.';
+const canShare = () => !!(navigator.share && (!navigator.canShare || navigator.canShare({url: appLink()})));
+let shFrom = null;
+const openShare = async () => {
+ await qrIcon();
+ const m = $('#shareModal'), box = $('#shQr'), link = appLink();
+ const qc = document.createElement('canvas'); qc.width = qc.height = 600; paintQr(qc.getContext('2d'), link, 0, 0, 600);
+ qc.setAttribute('role', 'img'); qc.setAttribute('aria-label', 'باركود رابط التطبيق');
+ box.innerHTML = ''; box.appendChild(qc);
+ $('#shShare span').textContent = canShare() ? 'مشاركة' : 'نسخ الرابط';
+ shFrom = document.activeElement; m.hidden = false; document.documentElement.classList.add('noscroll');
+ $('#shClose').focus({preventScroll: true});
+};
+const closeShare = () => { const m = $('#shareModal'); if (m.hidden) return; m.hidden = true; document.documentElement.classList.remove('noscroll'); if (shFrom && shFrom.focus) shFrom.focus({preventScroll: true}); };
+const copyLink = async link => {
+ try { await navigator.clipboard.writeText(link); toast('انتسخ الرابط'); return; } catch (e) {}
+ try { const t = document.createElement('textarea'); t.value = link; t.setAttribute('readonly', ''); t.style.cssText = 'position:fixed;top:0;opacity:0'; document.body.appendChild(t); t.select(); const ok = document.execCommand('copy'); t.remove(); if (ok) { toast('انتسخ الرابط'); return; } } catch (e) {}
+ toast('ما انتسخ. الرابط: ' + link, 6000);
+};
 const drawCard = async () => {
+ await qrIcon();
  try { await Promise.all([document.fonts.load('italic 800 120px "Playfair Display"'), document.fonts.load('700 60px Tajawal'), document.fonts.load('500 40px Tajawal')]); } catch (e) {}
  const W = 1240, H = 1748, cv = document.createElement('canvas'); cv.width = W; cv.height = H;
  const c = cv.getContext('2d');
@@ -2248,22 +2468,24 @@ const drawCard = async () => {
  const tg = c.createLinearGradient(0, 160, 0, 160 + fs); tg.addColorStop(0, '#f48fb1'); tg.addColorStop(.55, '#c2185b'); tg.addColorStop(1, '#690e3b');
  c.fillStyle = tg; c.fillText('Pink Nails', W / 2, 140 + fs); c.lineWidth = 3; c.strokeStyle = '#cfa046'; c.strokeText('Pink Nails', W / 2, 140 + fs);
  c.direction = 'rtl';
- c.fillStyle = '#8e1550'; c.font = '500 48px Tajawal, sans-serif'; c.fillText('أظافر وردية', W / 2, 210 + fs);
+ c.fillStyle = '#8e1550'; c.font = '500 48px Tajawal, sans-serif'; c.fillText('فنّانة أظافر ورموش', W / 2, 210 + fs);
  const qs = 760, qx = (W - qs) / 2, qy = 300 + fs;
  c.save(); c.shadowColor = 'rgba(142,21,80,.25)'; c.shadowBlur = 40; c.shadowOffsetY = 14; c.fillStyle = '#fff'; rrect(c, qx - 30, qy - 30, qs + 60, qs + 60, 50); c.fill(); c.restore();
  paintQr(c, appLink(), qx, qy, qs);
  c.fillStyle = '#8e1550'; fitFont(c, 'امسحي واحجزي', '800 #px Tajawal, sans-serif', 110, W - 200); c.fillText('امسحي واحجزي', W / 2, qy + qs + 170);
- c.fillStyle = '#6b3a52'; fitFont(c, 'x', '500 #px Tajawal, sans-serif', 46, W); const line = 'فنّانة أظافر ورموش · ' + ST.area;
+ c.fillStyle = '#6b3a52'; fitFont(c, 'x', '500 #px Tajawal, sans-serif', 46, W); const line = ST.area || '';
  fitFont(c, line, '500 #px Tajawal, sans-serif', 46, W - 220); c.fillText(line, W / 2, qy + qs + 250);
  c.fillStyle = '#b8306f'; c.font = '700 40px Tajawal, sans-serif'; c.fillText('الدفع كاش عند الموعد', W / 2, qy + qs + 320);
  return cv;
 };
 const paneQr = async () => {
+ if (!QR_ICON) { $('#aPane').innerHTML = '<p class="hint">لحظة...</p>'; await qrIcon(); if (AD.tab !== 'qr') return; }
  const link = appLink();
  const qc = document.createElement('canvas'); qc.width = qc.height = 600; paintQr(qc.getContext('2d'), link, 0, 0, 600);
  $('#aPane').innerHTML = `<div class="qrbox"><p class="hint">هذا الباركود يفتح الصفحة ويعرض تثبيت التطبيق. حطيه بمكان شغلج أو اطبعي الكارت.${ST.siteUrl ? '' : ' هسه الرابط رابط هذا العرض التجريبي. من تنحط الصفحة على موقعها، اكتبي رابطها بالإعدادات حتى الباركود يأشر عليه.'}${IN_VIEWER ? ' للطباعة نزّلي الكارت PNG واطبعيه.' : ''}</p>
   <div class="row" style="grid-template-columns:1fr auto"><input class="in" readonly dir="ltr" value="${esc(link)}" aria-label="رابط الصفحة"><button class="btn btn-o btn-s" type="button" id="qCopy">${icon('i-copy')}نسخ الرابط</button></div>
   <div style="max-width:300px;margin:auto" id="qrPrev"></div>
+  <div class="f owner-link"><label>رابط دخولج الخاص</label><div class="row" style="grid-template-columns:1fr auto"><input class="in" readonly dir="ltr" value="${esc(ownerLink())}" aria-label="رابط دخولج الخاص"><button class="btn btn-o btn-s" type="button" id="oCopy">${icon('i-copy')}نسخ</button></div><p class="hint">احفظيه عندج ولا تدزيه للزبونات.</p></div>
   <p class="lbl">كارت A6 للطباعة</p><div style="max-width:360px;margin:auto" id="cardPrev"><p class="hint">لحظة...</p></div>
   <div class="fil" style="justify-content:center"><button class="btn btn-p btn-s" type="button" id="qPng">${icon('i-dl')}تنزيل PNG</button>${IN_VIEWER ? '' : `<button class="btn btn-o btn-s" type="button" id="qPrint">${icon('i-print')}طباعة</button>`}<button class="btn btn-q btn-s" type="button" id="qQr">${icon('i-dl')}تنزيل الباركود بس</button></div></div>`;
  $('#qrPrev').appendChild(qc); qc.setAttribute('role', 'img'); qc.setAttribute('aria-label', 'باركود رابط الصفحة');
@@ -2455,12 +2677,14 @@ const wire = () => {
   if (b.dataset.color) TRY.color = TRY.color === b.dataset.color ? '' : b.dataset.color;
   if (b.dataset.design === 'stones') TRY.stones = !TRY.stones;
   else if (b.dataset.design) TRY.design = TRY.design === b.dataset.design ? 'solid' : b.dataset.design;
+  // الطلب 28: الشكل والطول واللون يرسمون الإيد فوراً، والتصميم يعرض صورته الحقيقية
+  TRY.view = b.dataset.design ? 'des' : 'paint';
   renderTry(true);
   const n = $(`[data-${Object.keys(b.dataset)[0]}="${Object.values(b.dataset)[0]}"]`, $('[data-view=try]')); if (n) n.focus({preventScroll: true});
  });
  $('#tryReset').onclick = () => { resetTry(); renderTry(true); $('#tryHand').scrollIntoView({behavior: REDUCE ? 'auto' : 'smooth', block: 'center'}); };
  $('#optExt').onchange = e => { TRY.ext = e.target.value; renderTry(false); };
- $('#tryBook').onclick = e => { const d = Object.assign({}, TRY); delete d.orig; setCart(tryIds(), d); burst(e.clientX, e.clientY, 12); go('book'); };
+ $('#tryBook').onclick = e => { const d = Object.assign({}, TRY); delete d.orig; delete d.view; setCart(tryIds(), d); burst(e.clientX, e.clientY, 12); go('book'); };
  // الرموش
  $('[data-view=lashes]').addEventListener('click', e => {
   const b = e.target.closest('[data-ltype],[data-llen]'); if (!b) return;
@@ -2504,11 +2728,12 @@ const wire = () => {
  $('#admGo').onclick = async () => {
   $('#admErr').textContent = '';
   const ok = await DB.login($('#admCode').value.trim(), $('#admEmail').value.trim(), $('#admPass').value).catch(() => false);
+  if (ok === 'notowner') { $('#admErr').textContent = 'هذا الحساب مو حساب الفنّانة'; $('#admPass').value = ''; return; }
   if (!ok) { $('#admErr').textContent = REAL ? 'الإيميل أو كلمة المرور غلط.' : 'الرمز غلط.'; return; }
   $('#admCode').value = ''; $('#admPass').value = ''; renderAdmin();
  };
  [$('#admCode'), $('#admPass')].forEach(i => i.addEventListener('keydown', e => { if (e.key === 'Enter') $('#admGo').click(); }));
- $('#aOut').onclick = async () => { if (AD.dirty && !(await askYes('عندج تغييرات ما انحفظت. تطلعين بدون حفظ؟', 'أطلع'))) return; await DB.logout(); AD.draft = null; AD.dirty = false; renderAdmin(); };
+ $('#aOut').onclick = async () => { if (AD.dirty && !(await askYes('عندج تغييرات ما انحفظت. تطلعين بدون حفظ؟', 'أطلع'))) return; await DB.logout(); AD.draft = null; AD.dirty = false; ownerFoot(false); renderAdmin(); };
  $('#atabs').addEventListener('click', e => { const t = e.target.closest('[data-atab]'); if (!t) return; AD.tab = t.dataset.atab; renderAdminPane(); });
  $('#aSave').onclick = saveDraft;
  $('#aReset').onclick = () => { AD.draft = null; AD.dirty = false; $('#saveBar').hidden = true; renderAdminPane(); };
@@ -2537,9 +2762,10 @@ const wire = () => {
   if (d.gmove) { const [i, k] = d.gmove.split('|').map(Number), g = draft().gallery, j = i + k; if (j >= 0 && j < g.length) { [g[i], g[j]] = [g[j], g[i]]; markDirty(); paneGallery(); } return; }
   if (t.id === 'sDemoFill') { demoFill(); await loadAll(); toast('انضافت حجوزات تجريبية.'); AD.tab = 'bookings'; renderAdminPane(); return; }
   if (t.id === 'sWipe') { if (!(await askYes('تمسحين كل الحجوزات والإعدادات من هذا الجهاز؟', 'امسحي'))) return; ['pn-settings', 'pn-bookings', 'pn-mine', 'pn-seen', 'pn-seen-admin', 'pn-artist-notify'].forEach(k => localStorage.removeItem(k)); ST = mergeSettings(null); AD.draft = null; AD.dirty = false; AD.seenAdmin = []; applySettings(); await loadAll(); renderAdminPane(); toast('انمسحت.'); return; }
+  if (t.id === 'oCopy') { const l = ownerLink(); try { await navigator.clipboard.writeText(l); toast('انسخ رابط دخولج.'); } catch (x) { const i = t.previousElementSibling; i.select(); toast('ما كدرنا ننسخ، الرابط محدد، انسخيه يدوي.'); } return; }
   if (t.id === 'qCopy') { const l = appLink(); try { await navigator.clipboard.writeText(l); toast('انسخ الرابط.'); } catch (x) { const i = t.previousElementSibling; i.select(); toast('ما كدرنا ننسخ، الرابط محدد، انسخيه يدوي.'); } return; }
   if (t.id === 'qPng') { dlCanvas(await drawCard(), 'pink-nails-card-A6.png'); return; }
-  if (t.id === 'qQr') { const c = document.createElement('canvas'); c.width = c.height = 1000; paintQr(c.getContext('2d'), appLink(), 0, 0, 1000); dlCanvas(c, 'pink-nails-qr.png'); return; }
+  if (t.id === 'qQr') { await qrIcon(); const c = document.createElement('canvas'); c.width = c.height = 1000; paintQr(c.getContext('2d'), appLink(), 0, 0, 1000); dlCanvas(c, 'pink-nails-qr.png'); return; }
   if (t.id === 'qPrint') { const cv = await drawCard(), pa = $('#printArea'); pa.innerHTML = ''; const im = new Image(); im.alt = ''; im.src = cv.toDataURL('image/png'); pa.appendChild(im); im.onload = () => setTimeout(() => window.print(), 60); return; }
  });
  pane.addEventListener('input', e => {
@@ -2564,6 +2790,18 @@ const wire = () => {
  addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; showInstallBtns(); });
  addEventListener('appinstalled', () => { installEvt = null; showInstallBtns(); toast('انثبّت التطبيق.'); });
  $('#installTop').onclick = openInstall; $('#installFoot').onclick = openInstall;
+ // الطلب 30: نافذة المشاركة
+ $('#shareOpen').onclick = openShare;
+ $('#shClose').onclick = closeShare;
+ $('#shareModal').addEventListener('click', e => { if (e.target.id === 'shareModal') closeShare(); });
+ addEventListener('keydown', e => { if (e.key === 'Escape') closeShare(); });
+ $('#shShare').onclick = async () => {
+  const link = appLink();
+  if (canShare()) { try { await navigator.share({title: 'Pink Nails', text: SHARE_TXT, url: link}); } catch (e) { if (e && e.name !== 'AbortError') copyLink(link); } }
+  else copyLink(link);
+ };
+ $('#shWa').onclick = () => { const u = waLink('', SHARE_TXT + '\n' + appLink()); if (!openLink(u)) location.href = u; };
+ $('#shPng').onclick = async () => { await qrIcon(); const c = document.createElement('canvas'); c.width = c.height = 1000; paintQr(c.getContext('2d'), appLink(), 0, 0, 1000); dlCanvas(c, 'pink-nails-qr.png'); };
  $('#imClose').onclick = () => { $('#installModal').hidden = true; };
  $('#installModal').addEventListener('click', e => { if (e.target.id === 'installModal') e.target.hidden = true; });
  addEventListener('keydown', e => { if (e.key === 'Escape') $('#installModal').hidden = true; });
@@ -2617,7 +2855,13 @@ const init = async () => {
  const q = new URLSearchParams(location.search);
  if (q.get('booking')) { mineHL = q.get('booking'); if (location.hash !== '#mine') location.hash = 'mine'; }
  if (q.get('tab')) { const t = q.get('tab'); if (ATABS.some(x => x[0] === t)) AD.tab = t; if (location.hash !== '#admin') location.hash = 'admin'; }
+ if (q.get('owner') === '1' && location.hash !== '#admin') location.hash = 'admin';
  route();
+ ownerFoot();
+ // الطلب 34: ارتفاع الشريط السفلي الحقيقي حتى الفوتر ياخذ مسافته
+ const bn = $('.bnav'), setBn = () => { if (bn && bn.offsetHeight) document.documentElement.style.setProperty('--bnavh', bn.offsetHeight + 'px'); };
+ setBn(); addEventListener('resize', setBn);
+ if (bn && typeof ResizeObserver !== 'undefined') try { new ResizeObserver(setBn).observe(bn); } catch (e) {}
  if (q.get('app') === '1' && !STANDALONE) setTimeout(openInstall, 900);
  if (navigator.serviceWorker && location.protocol === 'https:') {
   navigator.serviceWorker.register('sw.js').then(r => { swReg = r; }).catch(() => {});
@@ -2629,10 +2873,26 @@ const init = async () => {
 init();
 // ===== الطلب 25: شاشة الدخول وانتقال القلب والموسيقى =====
 const MUS = (() => {
- const KEY = 'pn-music', VOL = 0.35;
+ const KEY = 'pn-music', VOL = 0.175;
  const pref = () => { try { return localStorage.getItem(KEY) !== 'off'; } catch (e) { return true; } };
  const setPref = on => { try { localStorage.setItem(KEY, on ? 'on' : 'off'); } catch (e) {} };
  let au = null, fixedVol = false, dead = false, fadeT = 0, resumeAfter = false;
+ // الطلب 28: بالآيفون الصفحة ما تكدر تغير au.volume، فالصوت يمر بـ Web Audio ويا Gain بنفس القيمة
+ let ctx = null, routed = false;
+ const routeQuiet = () => {
+  if (!fixedVol || routed || !au) return;
+  try {
+   const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
+   if (!ctx) ctx = new AC();
+   wake();
+   // إذا الـ AudioContext ما اشتغل، ما نربط (حتى ما تطلع صامتة) ونخليها بالطريقة القديمة
+   if (ctx.state !== 'running') return;
+   const src = ctx.createMediaElementSource(au), g = ctx.createGain();
+   g.gain.value = VOL; src.connect(g); g.connect(ctx.destination);
+   routed = true;
+  } catch (e) { routed = false; }
+ };
+ const wake = () => { try { if (ctx && ctx.state !== 'running' && ctx.resume) { const r = ctx.resume(); if (r && r.catch) r.catch(() => {}); } } catch (e) {} };
  const btn = () => document.getElementById('musBtn');
  const paint = () => {
   const b = btn(); if (!b) return;
@@ -2667,6 +2927,7 @@ const MUS = (() => {
   let p;
   try {
    make();
+   routeQuiet(); wake();
    p = au.play();
    fadeIn();
   } catch (e) { kill(); return; }
@@ -2687,6 +2948,7 @@ const MUS = (() => {
   if (document.hidden) { resumeAfter = !au.paused; if (resumeAfter) au.pause(); }
   else if (resumeAfter && pref()) {
    resumeAfter = false;
+   wake();
    const p = au.play(); if (p && p.catch) p.catch(() => paint());
   }
  });
